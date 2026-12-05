@@ -471,13 +471,13 @@ fn canon_body(body : BytesView, canon : Canon) -> Bytes {
     last -= 1
   }
   for i in 0..<last {
-    out.write_bytes(kept[i])
-    out.write_bytes(b"\r\n")
+    out.write_bytesview(kept[i])
+    out.write_bytesview(b"\r\n")
   }
   // An empty body is one CRLF under simple, and nothing under relaxed
   // (RFC 6376 erratum 3192).
   if last == 0 && canon is Simple {
-    out.write_bytes(b"\r\n")
+    out.write_bytesview(b"\r\n")
   }
   out.to_bytes()
 }

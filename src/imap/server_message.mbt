@@ -200,33 +200,37 @@ fn Server::render_fetch(
   }
   for item in items {
     if !first {
-      out.write_bytes(b" ")
+      out.write_bytesview(b" ")
     }
     first = false
     let upper = item.to_upper()
     if upper == "UID" {
-      out.write_bytes(@utf8.encode("UID " + message.uid.to_string()))
+      out.write_bytesview(@utf8.encode("UID " + message.uid.to_string()))
     } else if upper == "FLAGS" {
-      out.write_bytes(@utf8.encode("FLAGS (" + message.flags.join(" ") + ")"))
+      out.write_bytesview(
+        @utf8.encode("FLAGS (" + message.flags.join(" ") + ")"),
+      )
     } else if upper == "RFC822.SIZE" {
-      out.write_bytes(
+      out.write_bytesview(
         @utf8.encode("RFC822.SIZE " + message.body.length().to_string()),
       )
     } else if upper == "INTERNALDATE" {
       let date = if message.date == "" { (self.clock)() } else { message.date }
-      out.write_bytes(@utf8.encode("INTERNALDATE \"" + date + "\""))
+      out.write_bytesview(@utf8.encode("INTERNALDATE \"" + date + "\""))
     } else if upper == "ENVELOPE" {
-      out.write_bytes(@utf8.encode("ENVELOPE " + envelope(message.body)))
+      out.write_bytesview(@utf8.encode("ENVELOPE " + envelope(message.body)))
     } else if upper == "BODYSTRUCTURE" {
-      out.write_bytes(@utf8.encode("BODYSTRUCTURE " + structure(message.body)))
+      out.write_bytesview(
+        @utf8.encode("BODYSTRUCTURE " + structure(message.body)),
+      )
     } else if upper == "RFC822" {
-      out.write_bytes(@utf8.encode("RFC822 "))
+      out.write_bytesview(@utf8.encode("RFC822 "))
       literal_into(out, message.body)
     } else if upper == "RFC822.HEADER" {
-      out.write_bytes(@utf8.encode("RFC822.HEADER "))
+      out.write_bytesview(@utf8.encode("RFC822.HEADER "))
       literal_into(out, header_of(message.body))
     } else if upper == "RFC822.TEXT" {
-      out.write_bytes(@utf8.encode("RFC822.TEXT "))
+      out.write_bytesview(@utf8.encode("RFC822.TEXT "))
       literal_into(out, text_of(message.body))
       read = true
     } else if starts_with_section(item) {
@@ -234,29 +238,29 @@ fn Server::render_fetch(
       // The reply names the section, never the PEEK: it is how the client asked,
       // not what the message says (RFC 3501 section 6.4.5).
       let label = if peek { "BODY[" + name + "]" } else { upper }
-      out.write_bytes(@utf8.encode(label + " "))
+      out.write_bytesview(@utf8.encode(label + " "))
       literal_into(out, section_bytes(message.body, name))
       if !peek {
         read = true
       }
     } else {
-      out.write_bytes(@utf8.encode(upper + " NIL"))
+      out.write_bytesview(@utf8.encode(upper + " NIL"))
     }
   }
   // A UID command reports the UID whether the client asked for it or not.
   if uid && !named_uid {
     if !first {
-      out.write_bytes(b" ")
+      out.write_bytesview(b" ")
     }
-    out.write_bytes(@utf8.encode("UID " + message.uid.to_string()))
+    out.write_bytesview(@utf8.encode("UID " + message.uid.to_string()))
   }
   (@utf8.decode_lossy(out.to_bytes()[:]), read)
 }
 
 ///|
 fn literal_into(out : Buffer, data : BytesView) -> Unit {
-  out.write_bytes(@utf8.encode("{" + data.length().to_string() + "}\r\n"))
-  out.write_bytes(data)
+  out.write_bytesview(@utf8.encode("{" + data.length().to_string() + "}\r\n"))
+  out.write_bytesview(data)
 }
 
 ///|
@@ -358,10 +362,10 @@ fn header_fields(body : Bytes, section : String) -> Bytes {
       None => clean.to_owned()
     }
     if wanted.contains(field.to_upper()) {
-      out.write_bytes(@utf8.encode(clean + "\r\n"))
+      out.write_bytesview(@utf8.encode(clean + "\r\n"))
     }
   }
-  out.write_bytes(b"\r\n")
+  out.write_bytesview(b"\r\n")
   out.to_bytes()
 }
 

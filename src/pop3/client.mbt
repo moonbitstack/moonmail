@@ -392,7 +392,7 @@ pub fn Client::quit(self : Client) -> Unit {
 /// The octets to send now, if any. Nothing goes out before the greeting.
 pub fn Client::next_write(self : Client) -> Bytes? {
   let out = Buffer()
-  out.write_bytes(self.urgent.to_bytes())
+  out.write_bytesview(self.urgent.to_bytes())
   self.urgent.reset()
   if self.greeted {
     let pipelining = self.has("PIPELINING")
@@ -403,7 +403,7 @@ pub fn Client::next_write(self : Client) -> Bytes? {
         break
       }
       let _ = self.queue.remove(0)
-      out.write_bytes(next.line)
+      out.write_bytesview(next.line)
       self.waiting.push(next)
     }
   }
@@ -421,8 +421,8 @@ pub fn Client::feed(
   data : BytesView,
 ) -> Array[Event] raise Refused {
   let joined = Buffer()
-  joined.write_bytes(self.data[self.at:])
-  joined.write_bytes(data)
+  joined.write_bytesview(self.data[self.at:])
+  joined.write_bytesview(data)
   self.data = joined.to_bytes()
   self.at = 0
   let events = []
@@ -491,7 +491,7 @@ fn Client::status_line(
         "*"
       }
     }
-    self.urgent.write_bytes(@utf8.encode(answer + "\r\n"))
+    self.urgent.write_bytesview(@utf8.encode(answer + "\r\n"))
     return
   }
   let ok = if line.has_prefix("+OK") {
@@ -586,7 +586,7 @@ fn Client::content_line(
       got=self.content.length() + line.length(),
     )
   }
-  self.content.write_bytes(line)
+  self.content.write_bytesview(line)
 }
 
 ///|

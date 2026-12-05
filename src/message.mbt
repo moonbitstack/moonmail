@@ -495,18 +495,18 @@ fn write(message : Message, out : Buffer, utf8 : Bool) -> Unit {
     Leaf(data) => {
       let text = message.content_type().type_() == "text"
       match encoding_of(message.headers) {
-        Some("base64") => body.write_bytes(base64_lines(data))
-        Some("quoted-printable") => body.write_bytes(@qp.encode(data[:]))
-        Some("binary") => body.write_bytes(data)
+        Some("base64") => body.write_bytesview(base64_lines(data))
+        Some("quoted-printable") => body.write_bytesview(@qp.encode(data[:]))
+        Some("binary") => body.write_bytesview(data)
         declared =>
           if fits(data, declared is Some("8bit")) {
-            body.write_bytes(crlf(data))
+            body.write_bytesview(crlf(data))
           } else if text {
             overrides.push(("Content-Transfer-Encoding", "quoted-printable"))
-            body.write_bytes(@qp.encode(data[:]))
+            body.write_bytesview(@qp.encode(data[:]))
           } else {
             overrides.push(("Content-Transfer-Encoding", "base64"))
-            body.write_bytes(base64_lines(data))
+            body.write_bytesview(base64_lines(data))
           }
       }
     }
@@ -529,13 +529,13 @@ fn write(message : Message, out : Buffer, utf8 : Bool) -> Unit {
         }
       }
       for part in encoded {
-        body.write_bytes(@utf8.encode("--" + boundary + "\r\n"))
-        body.write_bytes(part)
-        body.write_bytes(b"\r\n")
+        body.write_bytesview(@utf8.encode("--" + boundary + "\r\n"))
+        body.write_bytesview(part)
+        body.write_bytesview(b"\r\n")
       }
-      body.write_bytes(@utf8.encode("--" + boundary + "--\r\n"))
+      body.write_bytesview(@utf8.encode("--" + boundary + "--\r\n"))
     }
-    Embedded(inner) => body.write_bytes(inner.encode(utf8~))
+    Embedded(inner) => body.write_bytesview(inner.encode(utf8~))
   }
   let written = []
   for field in message.headers.iter() {
@@ -547,15 +547,17 @@ fn write(message : Message, out : Buffer, utf8 : Bool) -> Unit {
       }
       None => value
     }
-    out.write_bytes(@utf8.encode(fold(name, header_text(name, value, utf8))))
+    out.write_bytesview(
+      @utf8.encode(fold(name, header_text(name, value, utf8))),
+    )
   }
   for i, field in overrides {
     if !written.contains(i) {
-      out.write_bytes(@utf8.encode(fold(field.0, field.1)))
+      out.write_bytesview(@utf8.encode(fold(field.0, field.1)))
     }
   }
-  out.write_bytes(b"\r\n")
-  out.write_bytes(body.to_bytes())
+  out.write_bytesview(b"\r\n")
+  out.write_bytesview(body.to_bytes())
 }
 
 ///|
@@ -611,12 +613,12 @@ fn crlf(data : Bytes) -> Bytes {
   while i < data.length() {
     let b = data[i]
     if b == b'\r' {
-      out.write_bytes(b"\r\n")
+      out.write_bytesview(b"\r\n")
       if i + 1 < data.length() && data[i + 1] == b'\n' {
         i += 1
       }
     } else if b == b'\n' {
-      out.write_bytes(b"\r\n")
+      out.write_bytesview(b"\r\n")
     } else {
       out.write_byte(b)
     }

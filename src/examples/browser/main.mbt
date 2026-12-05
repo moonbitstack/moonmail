@@ -6,6 +6,7 @@
 /// JSON object; the answer is a JSON object with `ok` and either `value` or
 /// `error`. Strings are the only thing that crosses the boundary, which keeps
 /// the binding to one function however many methods grow behind it.
+#export_name("engine_call")
 pub fn engine_call(op : String, args : String) -> String {
   let input = match read(args) {
     Some(json) => json
@@ -19,11 +20,6 @@ pub fn engine_call(op : String, args : String) -> String {
     "jmap.read" => read_response(input)
     _ => fail("op", "there is no operation called " + op)
   }
-}
-
-///|
-fn main {
-  ()
 }
 
 ///|

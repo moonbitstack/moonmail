@@ -154,8 +154,8 @@ fn Inbox::push(self : Inbox, more : BytesView) -> Unit {
     return
   }
   let out = Buffer(capacity=self.data.length() - self.at + more.length())
-  out.write_bytes(self.data[self.at:])
-  out.write_bytes(more)
+  out.write_bytesview(self.data[self.at:])
+  out.write_bytesview(more)
   self.data = out.to_bytes()
   self.at = 0
 }

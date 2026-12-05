@@ -86,8 +86,8 @@ pub fn Server::state(self : Server) -> State {
 /// then in `next_write`.
 pub fn Server::feed(self : Server, data : BytesView) -> Unit raise Refused {
   let joined = Buffer()
-  joined.write_bytes(self.data[self.at:])
-  joined.write_bytes(data)
+  joined.write_bytesview(self.data[self.at:])
+  joined.write_bytesview(data)
   self.data = joined.to_bytes()
   self.at = 0
   while true {
@@ -132,7 +132,7 @@ pub fn Server::feed(self : Server, data : BytesView) -> Unit raise Refused {
       if !plus {
         // The client waits for this before it sends the octets (RFC 3501
         // section 4.3); a client that announced LITERAL+ does not.
-        self.out.write_bytes(@utf8.encode("+ Ready for literal data\r\n"))
+        self.out.write_bytesview(@utf8.encode("+ Ready for literal data\r\n"))
       }
       if size == 0 {
         self.tokens.push(Literal(b""))
@@ -250,7 +250,7 @@ fn Server::words(self : Server, line : BytesView) -> Unit {
 ///|
 /// Write one untagged line.
 fn Server::untagged(self : Server, text : String) -> Unit {
-  self.out.write_bytes(@utf8.encode("* " + text + "\r\n"))
+  self.out.write_bytesview(@utf8.encode("* " + text + "\r\n"))
 }
 
 ///|
@@ -269,7 +269,7 @@ fn Server::done(
   if text != "" {
     line = line + " " + text
   }
-  self.out.write_bytes(@utf8.encode(line + "\r\n"))
+  self.out.write_bytesview(@utf8.encode(line + "\r\n"))
 }
 
 ///|

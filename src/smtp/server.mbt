@@ -200,7 +200,7 @@ pub fn Server::next(self : Server) -> Request? {
         match self.refusal {
           Some(reply) => {
             self.refusal = None
-            self.out.write_bytes(reply.encode())
+            self.out.write_bytesview(reply.encode())
           }
           None =>
             if self.overflow || !last {
@@ -290,7 +290,7 @@ pub fn Server::challenge(self : Server, data : BytesView) -> Unit raise Refused 
   self.awaiting = None
   self.phase = Sasl
   // The space stays when the challenge is empty, as RFC 4954's examples show.
-  self.out.write_bytes(@utf8.encode("334 " + @base64.encode(data) + "\r\n"))
+  self.out.write_bytesview(@utf8.encode("334 " + @base64.encode(data) + "\r\n"))
 }
 
 ///|
@@ -323,7 +323,7 @@ fn Server::answer(self : Server, request : Request, reply : Reply) -> Unit {
     Data(_) => {
       self.due -= 1
       if self.due > 0 {
-        self.out.write_bytes(reply.encode())
+        self.out.write_bytesview(reply.encode())
         return
       }
       self.reset()
@@ -331,7 +331,7 @@ fn Server::answer(self : Server, request : Request, reply : Reply) -> Unit {
     Vrfy(_) | Expn(_) | Rset | Quit => ()
   }
   self.awaiting = None
-  self.out.write_bytes(reply.encode())
+  self.out.write_bytesview(reply.encode())
   if request is StartTls && reply.code == 220 {
     // RFC 3207 section 4.2: the session starts over under TLS, and octets the
     // client sent after STARTTLS were not protected, so they are dropped.
@@ -374,7 +374,7 @@ fn Server::auth_offered(self : Server) -> Bool {
 
 ///|
 fn Server::send(self : Server, code : Int32, text : String) -> Unit {
-  self.out.write_bytes(Reply::new(code, text).encode())
+  self.out.write_bytesview(Reply::new(code, text).encode())
 }
 
 ///|
@@ -667,7 +667,7 @@ fn Server::gather(self : Server, data : BytesView) -> Unit {
     self.overflow = true
     self.message.reset()
   } else {
-    self.message.write_bytes(data)
+    self.message.write_bytesview(data)
   }
 }
 

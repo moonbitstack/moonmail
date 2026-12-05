@@ -68,11 +68,11 @@ pub fn Plain::new(
 ///|
 fn Plain::message(self : Plain) -> Bytes {
   let out = Buffer()
-  out.write_bytes(@utf8.encode(self.authzid))
+  out.write_bytesview(@utf8.encode(self.authzid))
   out.write_byte(0)
-  out.write_bytes(@utf8.encode(self.username))
+  out.write_bytesview(@utf8.encode(self.username))
   out.write_byte(0)
-  out.write_bytes(@utf8.encode(self.password))
+  out.write_bytesview(@utf8.encode(self.password))
   out.to_bytes()
 }
 

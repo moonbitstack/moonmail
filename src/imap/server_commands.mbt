@@ -97,7 +97,7 @@ fn Server::run(self : Server, tokens : Array[Token]) -> Unit {
       if self.state is Authenticated || self.state is Selected(_) {
         self.last_idle = tag
         self.idle = true
-        self.out.write_bytes(@utf8.encode("+ idling\r\n"))
+        self.out.write_bytesview(@utf8.encode("+ idling\r\n"))
       } else {
         self.bad(tag, text="IDLE needs an authenticated session")
       }

@@ -160,23 +160,23 @@ fn Client::enqueue(
   let tag = self.next_tag
   self.next_tag += 1
   let head = Buffer()
-  head.write_bytes(@utf8.encode(tag_of(tag) + " " + command))
+  head.write_bytesview(@utf8.encode(tag_of(tag) + " " + command))
   let mut tail = None
   match literal {
-    None => head.write_bytes(b"\r\n")
+    None => head.write_bytesview(b"\r\n")
     Some(data) => {
       let rest = Buffer()
-      rest.write_bytes(data)
-      rest.write_bytes(@utf8.encode(after + "\r\n"))
+      rest.write_bytesview(data)
+      rest.write_bytesview(@utf8.encode(after + "\r\n"))
       let quick = self.has("LITERAL+") ||
         ((self.has("LITERAL-") || self.rev2()) && data.length() <= 4096)
       if quick {
-        head.write_bytes(
+        head.write_bytesview(
           @utf8.encode(" {" + data.length().to_string() + "+}\r\n"),
         )
-        head.write_bytes(rest.to_bytes())
+        head.write_bytesview(rest.to_bytes())
       } else {
-        head.write_bytes(
+        head.write_bytesview(
           @utf8.encode(" {" + data.length().to_string() + "}\r\n"),
         )
         tail = Some(rest.to_bytes())
@@ -486,7 +486,7 @@ pub fn Client::idle(self : Client) -> Int32 raise Refused {
 pub fn Client::done(self : Client) -> Unit raise Refused {
   guard self.idling is Some(_) else { raise Order("not idling") }
   self.idling = None
-  self.urgent.write_bytes(b"DONE\r\n")
+  self.urgent.write_bytesview(b"DONE\r\n")
 }
 
 ///|
@@ -619,7 +619,7 @@ pub fn Client::move_to(
 /// The octets to send now, if any. Nothing goes out before the greeting.
 pub fn Client::next_write(self : Client) -> Bytes? {
   let out = Buffer()
-  out.write_bytes(self.urgent.to_bytes())
+  out.write_bytesview(self.urgent.to_bytes())
   self.urgent.reset()
   if self.greeted {
     while self.queue is [next, ..] {
@@ -629,7 +629,7 @@ pub fn Client::next_write(self : Client) -> Bytes? {
         break
       }
       let _ = self.queue.remove(0)
-      out.write_bytes(next.head)
+      out.write_bytesview(next.head)
       self.waiting.push(next)
     }
   }
@@ -647,8 +647,8 @@ pub fn Client::feed(
   data : BytesView,
 ) -> Array[Event] raise Refused {
   let joined = Buffer()
-  joined.write_bytes(self.buffer[self.at:])
-  joined.write_bytes(data)
+  joined.write_bytesview(self.buffer[self.at:])
+  joined.write_bytesview(data)
   self.buffer = joined.to_bytes()
   self.at = 0
   let events = []
@@ -690,7 +690,7 @@ fn Client::dispatch(
       match front.tail {
         Some(rest) => {
           front.tail = None
-          self.urgent.write_bytes(rest)
+          self.urgent.write_bytesview(rest)
           return
         }
         None => ()
@@ -698,7 +698,7 @@ fn Client::dispatch(
       match (front.mechanism, front.initial) {
         (Some(_), Some(data)) => {
           front.initial = None
-          self.urgent.write_bytes(
+          self.urgent.write_bytesview(
             @utf8.encode(@base64.encode(data[:]) + "\r\n"),
           )
         }
@@ -709,7 +709,7 @@ fn Client::dispatch(
               "*"
             }
           }
-          self.urgent.write_bytes(@utf8.encode(answer + "\r\n"))
+          self.urgent.write_bytesview(@utf8.encode(answer + "\r\n"))
         }
         (None, _) => ()
       }

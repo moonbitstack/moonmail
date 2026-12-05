@@ -61,7 +61,7 @@ fn Server::authenticate(
     }
   } else {
     // Nothing on the command line: the client answers a continuation.
-    self.out.write_bytes(@utf8.encode("+ \r\n"))
+    self.out.write_bytesview(@utf8.encode("+ \r\n"))
     b""
   }
   // authzid, authcid, password, each ended by a NUL; the authzid may be empty.

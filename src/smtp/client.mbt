@@ -215,9 +215,9 @@ fn Client::enqueue(
   last~ : Bool = false,
 ) -> Unit {
   let out = Buffer()
-  out.write_bytes(@utf8.encode(line + "\r\n"))
+  out.write_bytesview(@utf8.encode(line + "\r\n"))
   if payload is Some(data) {
-    out.write_bytes(data)
+    out.write_bytesview(data)
   }
   self.queue.push({
     command,
@@ -563,7 +563,7 @@ pub fn Client::quit(self : Client) -> Unit {
 /// the server's greeting.
 pub fn Client::next_write(self : Client) -> Bytes? {
   let out = Buffer()
-  out.write_bytes(self.urgent.to_bytes())
+  out.write_bytesview(self.urgent.to_bytes())
   self.urgent.reset()
   if self.greeted {
     let pipelining = self.has("PIPELINING")
@@ -572,7 +572,7 @@ pub fn Client::next_write(self : Client) -> Bytes? {
         break
       }
       let next = self.queue.remove(0)
-      out.write_bytes(next.line)
+      out.write_bytesview(next.line)
       self.waiting.push(next)
       self.barrier = next.barrier
     }
@@ -661,13 +661,13 @@ fn Client::dispatch(
             }
           }
       }
-      self.urgent.write_bytes(@utf8.encode(answer + "\r\n"))
+      self.urgent.write_bytesview(@utf8.encode(answer + "\r\n"))
       return
     }
     Data if reply.code == 354 =>
       if front.body is Some(body) {
         front.body = None
-        self.urgent.write_bytes(body)
+        self.urgent.write_bytesview(body)
         return
       }
     _ => ()
@@ -801,13 +801,13 @@ fn stuff(message : BytesView) -> Bytes {
       out.write_byte(b'.')
     }
     if b == b'\r' {
-      out.write_bytes(b"\r\n")
+      out.write_bytesview(b"\r\n")
       start = true
       if i + 1 < message.length() && message[i + 1] == b'\n' {
         i += 1
       }
     } else if b == b'\n' {
-      out.write_bytes(b"\r\n")
+      out.write_bytesview(b"\r\n")
       start = true
     } else {
       out.write_byte(b)
@@ -816,9 +816,9 @@ fn stuff(message : BytesView) -> Bytes {
     i += 1
   }
   if !start {
-    out.write_bytes(b"\r\n")
+    out.write_bytesview(b"\r\n")
   }
-  out.write_bytes(b".\r\n")
+  out.write_bytesview(b".\r\n")
   out.to_bytes()
 }
 

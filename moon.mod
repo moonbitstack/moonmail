@@ -1,6 +1,6 @@
 name = "moonbitstack/moonmail"
 
-version = "0.2.1"
+version = "0.2.2"
 
 readme = "README.md"
 
@@ -40,17 +40,17 @@ description = "Email for MoonBit: messages and MIME, DKIM, SASL, SMTP, LMTP, IMA
 source = "src"
 
 import {
-  "moonbitstack/moonbase@0.5.1",
-  "moonbitstack/mooncrypt@0.5.2",
-  "moonbitstack/moonmime@0.3.1",
-  "moonbitstack/moondate@0.2.1",
-  "moonbitstack/moonucd@0.2.1",
-  "moonbitstack/moonnet@0.2.2",
-  "moonbitstack/moontls@0.10.2",
-  "moonbitstack/mooncred@0.8.1",
-  "moonbitlang/async@0.22.5",
-  "moonbitstack/moonfetch@0.2.1",
-  "moonbitstack/moonmodel@0.2.1",
-  "moonbitstack/moonschema@0.3.1",
-  "moonbitstack/moonjson@0.5.1",
+  "moonbitstack/moonbase@0.5.2",
+  "moonbitstack/mooncrypt@0.5.3",
+  "moonbitstack/moonmime@0.3.2",
+  "moonbitstack/moondate@0.2.2",
+  "moonbitstack/moonucd@0.2.2",
+  "moonbitstack/moonnet@0.2.3",
+  "moonbitstack/moontls@0.10.5",
+  "moonbitstack/mooncred@0.8.2",
+  "moonbitlang/async@0.22.11",
+  "moonbitstack/moonfetch@0.2.2",
+  "moonbitstack/moonmodel@0.2.2",
+  "moonbitstack/moonschema@0.3.2",
+  "moonbitstack/moonjson@0.5.2",
 }
