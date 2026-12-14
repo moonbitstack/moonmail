@@ -671,9 +671,9 @@ html[data-theme="dark"] .cover__photo img{filter:saturate(.94) brightness(.9) co
       <ul class="rail__list">
 
         <li class="rail__item"><a class="rail__tag" href="#root" style="--tilt:-.7deg"><span class="rail__no">01</span><span class="rail__name">moonmail</span><span class="rail__count">12</span></a></li>
-        <li class="rail__item"><a class="rail__tag" href="#dkim" style="--tilt:.6deg"><span class="rail__no">02</span><span class="rail__name">dkim</span><span class="rail__count">7</span></a></li>
+        <li class="rail__item"><a class="rail__tag" href="#dkim" style="--tilt:.6deg"><span class="rail__no">02</span><span class="rail__name">dkim</span><span class="rail__count">14</span></a></li>
         <li class="rail__item"><a class="rail__tag" href="#sasl" style="--tilt:-.5deg"><span class="rail__no">03</span><span class="rail__name">sasl</span><span class="rail__count">10</span></a></li>
-        <li class="rail__item"><a class="rail__tag" href="#smtp" style="--tilt:.55deg"><span class="rail__no">04</span><span class="rail__name">smtp</span><span class="rail__count">12</span></a></li>
+        <li class="rail__item"><a class="rail__tag" href="#smtp" style="--tilt:.55deg"><span class="rail__no">04</span><span class="rail__name">smtp</span><span class="rail__count">15</span></a></li>
         <li class="rail__item"><a class="rail__tag" href="#imap" style="--tilt:-.6deg"><span class="rail__no">05</span><span class="rail__name">imap</span><span class="rail__count">16</span></a></li>
         <li class="rail__item"><a class="rail__tag" href="#pop3" style="--tilt:.5deg"><span class="rail__no">06</span><span class="rail__name">pop3</span><span class="rail__count">8</span></a></li>
         <li class="rail__item"><a class="rail__tag" href="#jmap" style="--tilt:.3deg"><span class="rail__no">07</span><span class="rail__name">jmap</span><span class="rail__count">111</span></a></li>
@@ -820,7 +820,7 @@ html[data-theme="dark"] .cover__photo img{filter:saturate(.94) brightness(.9) co
             <div class="cover__foot">
               <span class="chip chip--spec">RFC 6376</span>
               <span class="chip chip--spec">RFC 8463</span>
-              <span class="chip chip--count">7 entries</span>
+              <span class="chip chip--count">14 entries</span>
             </div>
           </figcaption>
         </figure>
@@ -828,25 +828,53 @@ html[data-theme="dark"] .cover__photo img{filter:saturate(.94) brightness(.9) co
         <div class="thread">
           <article class="slip" style="--r:-.22deg">
             <span class="slip__kind kind--fn">fn</span>
-            <code class="sig"><span class="k">fn</span> <b>sign</b>(<i>BytesView</i>, <i>Key</i>, domain~ : <i>String</i>, selector~ : <i>String</i>, headers? : <i>Array</i>[<i>String</i>], header_canon? : <i>Canon</i>, body_canon? : <i>Canon</i>, timestamp? : <i>Int64</i>, expire? : <i>Int64</i>, length? : <i>Bool</i>, identity? : <i>String</i>) -&gt; <i>String</i> raise <i>Refused</i></code>
+            <code class="sig"><span class="k">fn</span> <b>dkim_query</b>(<i>StringView</i>, <i>StringView</i>, id? : <i>Int32</i>) -&gt; <i>Bytes</i> raise @moondns.<i>Refused</i></code>
           </article>
           <article class="slip" style="--r:.18deg">
-            <span class="slip__kind kind--fn">value</span>
-            <code class="sig">let <b>signed</b> : <i>Array</i>[<i>String</i>]</code>
+            <span class="slip__kind kind--fn">fn</span>
+            <code class="sig"><span class="k">fn</span> <b>dkim_record</b>(<i>BytesView</i>) -&gt; <i>String</i>? raise @moondns.<i>Refused</i></code>
           </article>
           <article class="slip" style="--r:-.16deg">
             <span class="slip__kind kind--fn">fn</span>
-            <code class="sig"><span class="k">fn</span> <b>verify</b>(<i>BytesView</i>, (<i>String</i>) -&gt; <i>String</i>? raise, now~ : <i>Int64</i>) -&gt; <i>Array</i>[<i>Verdict</i>]</code>
+            <code class="sig"><span class="k">fn</span> <b>dmarc_query</b>(<i>StringView</i>, id? : <i>Int32</i>) -&gt; <i>Bytes</i> raise @moondns.<i>Refused</i></code>
           </article>
           <article class="slip" style="--r:.24deg">
-            <span class="slip__kind kind--type">enum</span>
-            <code class="sig"><span class="k">enum</span> <b>Canon</b> { <b>Simple</b>; <b>Relaxed</b> }</code>
+            <span class="slip__kind kind--fn">fn</span>
+            <code class="sig"><span class="k">fn</span> <b>dmarc_record</b>(<i>BytesView</i>) -&gt; <i>String</i>? raise @moondns.<i>Refused</i></code>
+          </article>
+          <article class="slip" style="--r:-.2deg">
+            <span class="slip__kind kind--fn">fn</span>
+            <code class="sig"><span class="k">fn</span> <b>sign</b>(<i>BytesView</i>, <i>Key</i>, domain~ : <i>String</i>, selector~ : <i>String</i>, headers? : <i>Array</i>[<i>String</i>], header_canon? : <i>Canon</i>, body_canon? : <i>Canon</i>, timestamp? : <i>Int64</i>, expire? : <i>Int64</i>, length? : <i>Bool</i>, identity? : <i>String</i>) -&gt; <i>String</i> raise <i>Refused</i></code>
+          </article>
+          <article class="slip" style="--r:.14deg">
+            <span class="slip__kind kind--fn">value</span>
+            <code class="sig">let <b>signed</b> : <i>Array</i>[<i>String</i>]</code>
+          </article>
+          <article class="slip" style="--r:-.22deg">
+            <span class="slip__kind kind--fn">fn</span>
+            <code class="sig"><span class="k">fn</span> <b>spf_record</b>(<i>BytesView</i>) -&gt; <i>String</i>? raise @moondns.<i>Refused</i></code>
+          </article>
+          <article class="slip" style="--r:.18deg">
+            <span class="slip__kind kind--fn">fn</span>
+            <code class="sig"><span class="k">fn</span> <b>txt_query</b>(<i>StringView</i>, id? : <i>Int32</i>) -&gt; <i>Bytes</i> raise @moondns.<i>Refused</i></code>
+          </article>
+          <article class="slip" style="--r:-.16deg">
+            <span class="slip__kind kind--fn">fn</span>
+            <code class="sig"><span class="k">fn</span> <b>txt_records</b>(<i>BytesView</i>) -&gt; <i>Array</i>[<i>String</i>] raise @moondns.<i>Refused</i></code>
+          </article>
+          <article class="slip" style="--r:.24deg">
+            <span class="slip__kind kind--fn">fn</span>
+            <code class="sig"><span class="k">fn</span> <b>verify</b>(<i>BytesView</i>, (<i>String</i>) -&gt; <i>String</i>? raise, now~ : <i>Int64</i>) -&gt; <i>Array</i>[<i>Verdict</i>]</code>
           </article>
           <article class="slip" style="--r:-.2deg">
             <span class="slip__kind kind--type">enum</span>
-            <code class="sig"><span class="k">enum</span> <b>Key</b> { <b>Rsa</b>(@rsa.<i>PrivateKey</i>); <b>Ed25519</b>(@ed25519.<i>PrivateKey</i>) }</code>
+            <code class="sig"><span class="k">enum</span> <b>Canon</b> { <b>Simple</b>; <b>Relaxed</b> }</code>
           </article>
           <article class="slip" style="--r:.14deg">
+            <span class="slip__kind kind--type">enum</span>
+            <code class="sig"><span class="k">enum</span> <b>Key</b> { <b>Rsa</b>(@rsa.<i>PrivateKey</i>); <b>Ed25519</b>(@ed25519.<i>PrivateKey</i>) }</code>
+          </article>
+          <article class="slip" style="--r:-.22deg">
             <span class="slip__kind kind--type">enum</span>
             <code class="sig"><span class="k">enum</span> <b>Verdict</b></code>
             <ul class="rows rows--one">
@@ -856,7 +884,7 @@ html[data-theme="dark"] .cover__photo img{filter:saturate(.94) brightness(.9) co
               <li><code><b>TempError</b>(<i>String</i>)</code></li>
             </ul>
           </article>
-          <article class="slip" style="--r:-.22deg">
+          <article class="slip" style="--r:.18deg">
             <span class="slip__kind kind--type">suberror</span>
             <code class="sig"><span class="k">suberror</span> <b>Refused</b> { <b>Missing</b>(<i>String</i>); <b>Malformed</b>(<i>String</i>) }</code>
           </article>
@@ -995,7 +1023,7 @@ html[data-theme="dark"] .cover__photo img{filter:saturate(.94) brightness(.9) co
               <span class="chip chip--spec">RFC 1870</span>
               <span class="chip chip--spec">RFC 3207</span>
               <span class="chip chip--spec">RFC 4954</span>
-              <span class="chip chip--count">12 entries</span>
+              <span class="chip chip--count">15 entries</span>
             </div>
           </figcaption>
         </figure>
@@ -1006,10 +1034,18 @@ html[data-theme="dark"] .cover__photo img{filter:saturate(.94) brightness(.9) co
             <code class="sig">let <b>limits</b> : <i>Limits</i></code>
           </article>
           <article class="slip" style="--r:.18deg">
+            <span class="slip__kind kind--fn">fn</span>
+            <code class="sig"><span class="k">fn</span> <b>mx_query</b>(<i>StringView</i>, id? : <i>Int32</i>) -&gt; <i>Bytes</i> raise @moondns.<i>Refused</i></code>
+          </article>
+          <article class="slip" style="--r:-.16deg">
+            <span class="slip__kind kind--fn">fn</span>
+            <code class="sig"><span class="k">fn</span> <b>mx_records</b>(<i>BytesView</i>) -&gt; <i>Array</i>[<i>MxRecord</i>] raise @moondns.<i>Refused</i></code>
+          </article>
+          <article class="slip" style="--r:.24deg">
             <span class="slip__kind kind--type">enum</span>
             <code class="sig"><span class="k">enum</span> <b>Body</b> { <b>SevenBit</b>; <b>EightBit</b>; <b>Binary</b> }</code>
           </article>
-          <article class="slip" style="--r:-.16deg">
+          <article class="slip" style="--r:-.2deg">
             <span class="slip__kind kind--type">struct</span>
             <code class="sig"><span class="k">struct</span> <b>Client</b> <span class="k">// private fields</span></code>
             <code class="sig"><span class="k">fn</span> <b>Client::auth</b>(<i>Self</i>, &amp;@sasl.<i>Mechanism</i>) -&gt; <i>Unit</i> raise <i>Refused</i></code>
@@ -1034,7 +1070,7 @@ html[data-theme="dark"] .cover__photo img{filter:saturate(.94) brightness(.9) co
             <code class="sig"><span class="k">fn</span> <b>Client::starttls</b>(<i>Self</i>) -&gt; <i>Unit</i> raise <i>Refused</i></code>
             <code class="sig"><span class="k">fn</span> <b>Client::vrfy</b>(<i>Self</i>, <i>String</i>) -&gt; <i>Unit</i> raise <i>Refused</i></code>
           </article>
-          <article class="slip" style="--r:.24deg">
+          <article class="slip" style="--r:.14deg">
             <span class="slip__kind kind--type">enum</span>
             <code class="sig"><span class="k">enum</span> <b>Command</b></code>
             <ul class="rows rows--one">
@@ -1055,20 +1091,25 @@ html[data-theme="dark"] .cover__photo img{filter:saturate(.94) brightness(.9) co
               <li><code><b>Quit</b></code></li>
             </ul>
           </article>
-          <article class="slip" style="--r:-.2deg">
+          <article class="slip" style="--r:-.22deg">
             <span class="slip__kind kind--type">enum</span>
             <code class="sig"><span class="k">enum</span> <b>Event</b> { <b>Reply</b>(<i>Command</i>, <i>Reply</i>); <b>Sasl</b>(@sasl.<i>Refused</i>) }</code>
           </article>
-          <article class="slip" style="--r:.14deg">
+          <article class="slip" style="--r:.18deg">
             <span class="slip__kind kind--type">struct</span>
             <code class="sig"><span class="k">struct</span> <b>Limits</b> { <b>line</b> : <i>Int32</i>; <b>recipients</b> : <i>Int32</i>; <b>size</b> : <i>Int32</i> }</code>
             <code class="sig"><span class="k">fn</span> <b>Limits::new</b>(line? : <i>Int32</i>, recipients? : <i>Int32</i>, size? : <i>Int32</i>) -&gt; <i>Self</i></code>
           </article>
-          <article class="slip" style="--r:-.22deg">
+          <article class="slip" style="--r:-.16deg">
+            <span class="slip__kind kind--type">struct</span>
+            <code class="sig"><span class="k">struct</span> <b>MxRecord</b> { <b>preference</b> : <i>Int32</i>; <b>exchange</b> : <i>String</i> }</code>
+            <code class="sig"><span class="k">fn</span> <b>MxRecord::is_null</b>(<i>Self</i>) -&gt; <i>Bool</i></code>
+          </article>
+          <article class="slip" style="--r:.24deg">
             <span class="slip__kind kind--type">enum</span>
             <code class="sig"><span class="k">enum</span> <b>Notify</b> { <b>Success</b>; <b>Failure</b>; <b>Delay</b> }</code>
           </article>
-          <article class="slip" style="--r:.18deg">
+          <article class="slip" style="--r:-.2deg">
             <span class="slip__kind kind--type">struct</span>
             <code class="sig"><span class="k">struct</span> <b>Reply</b> { <b>code</b> : <i>Int32</i>; <b>lines</b> : <i>Array</i>[<i>String</i>] }</code>
             <code class="sig"><span class="k">fn</span> <b>Reply::encode</b>(<i>Self</i>) -&gt; <i>Bytes</i></code>
@@ -1077,7 +1118,7 @@ html[data-theme="dark"] .cover__photo img{filter:saturate(.94) brightness(.9) co
             <code class="sig"><span class="k">fn</span> <b>Reply::status</b>(<i>Self</i>) -&gt; <i>String</i>?</code>
             <code class="sig"><span class="k">fn</span> <b>Reply::text</b>(<i>Self</i>) -&gt; <i>String</i></code>
           </article>
-          <article class="slip" style="--r:-.16deg">
+          <article class="slip" style="--r:.14deg">
             <span class="slip__kind kind--type">enum</span>
             <code class="sig"><span class="k">enum</span> <b>Request</b></code>
             <ul class="rows rows--one">
@@ -1094,11 +1135,11 @@ html[data-theme="dark"] .cover__photo img{filter:saturate(.94) brightness(.9) co
               <li><code><b>Quit</b></code></li>
             </ul>
           </article>
-          <article class="slip" style="--r:.24deg">
+          <article class="slip" style="--r:-.22deg">
             <span class="slip__kind kind--type">enum</span>
             <code class="sig"><span class="k">enum</span> <b>Ret</b> { <b>Full</b>; <b>Headers</b> }</code>
           </article>
-          <article class="slip" style="--r:-.2deg">
+          <article class="slip" style="--r:.18deg">
             <span class="slip__kind kind--type">struct</span>
             <code class="sig"><span class="k">struct</span> <b>Server</b> <span class="k">// private fields</span></code>
             <code class="sig"><span class="k">fn</span> <b>Server::accept</b>(<i>Self</i>) -&gt; <i>Unit</i> raise <i>Refused</i></code>
@@ -1110,7 +1151,7 @@ html[data-theme="dark"] .cover__photo img{filter:saturate(.94) brightness(.9) co
             <code class="sig"><span class="k">fn</span> <b>Server::next_write</b>(<i>Self</i>) -&gt; <i>Bytes</i>?</code>
             <code class="sig"><span class="k">fn</span> <b>Server::reply</b>(<i>Self</i>, <i>Int32</i>, <i>String</i>) -&gt; <i>Unit</i> raise <i>Refused</i></code>
           </article>
-          <article class="slip" style="--r:.14deg">
+          <article class="slip" style="--r:-.16deg">
             <span class="slip__kind kind--type">suberror</span>
             <code class="sig"><span class="k">suberror</span> <b>Refused</b></code>
             <ul class="rows rows--one">

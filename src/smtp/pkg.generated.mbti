@@ -3,11 +3,16 @@ package "moonbitstack/moonmail/smtp"
 
 import {
   "moonbitlang/core/debug",
+  "moonbitstack/moondns",
   "moonbitstack/moonmail/sasl",
 }
 
 // Values
 pub let limits : Limits
+
+pub fn mx_query(StringView, id? : Int32) -> Bytes raise @moondns.Refused
+
+pub fn mx_records(BytesView) -> Array[MxRecord] raise @moondns.Refused
 
 // Errors
 #derive(Eq, @debug.Debug)
@@ -102,6 +107,16 @@ pub fn Limits::equal(Self, Self) -> Bool
 pub fn Limits::new(line? : Int32, recipients? : Int32, size? : Int32) -> Self
 pub fn Limits::not_equal(Self, Self) -> Bool
 pub fn Limits::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) struct MxRecord {
+  preference : Int32
+  exchange : String
+}
+pub fn MxRecord::equal(Self, Self) -> Bool
+pub fn MxRecord::is_null(Self) -> Bool
+pub fn MxRecord::not_equal(Self, Self) -> Bool
+pub fn MxRecord::to_repr(Self) -> @debug.Repr
 
 #derive(Eq, @debug.Debug)
 pub(all) enum Notify {

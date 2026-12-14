@@ -5,12 +5,27 @@ import {
   "moonbitlang/core/debug",
   "moonbitstack/mooncrypt/rsa",
   "moonbitstack/mooncrypt/sign/ed25519",
+  "moonbitstack/moondns",
 }
 
 // Values
+pub fn dkim_query(StringView, StringView, id? : Int32) -> Bytes raise @moondns.Refused
+
+pub fn dkim_record(BytesView) -> String? raise @moondns.Refused
+
+pub fn dmarc_query(StringView, id? : Int32) -> Bytes raise @moondns.Refused
+
+pub fn dmarc_record(BytesView) -> String? raise @moondns.Refused
+
 pub fn sign(BytesView, Key, domain~ : String, selector~ : String, headers? : Array[String], header_canon? : Canon, body_canon? : Canon, timestamp? : Int64, expire? : Int64, length? : Bool, identity? : String) -> String raise Refused
 
 pub let signed : Array[String]
+
+pub fn spf_record(BytesView) -> String? raise @moondns.Refused
+
+pub fn txt_query(StringView, id? : Int32) -> Bytes raise @moondns.Refused
+
+pub fn txt_records(BytesView) -> Array[String] raise @moondns.Refused
 
 pub fn verify(BytesView, (String) -> String? raise, now~ : Int64) -> Array[Verdict]
 

@@ -53,4 +53,5 @@ import {
   "moonbitstack/moonmodel@0.2.2",
   "moonbitstack/moonschema@0.3.2",
   "moonbitstack/moonjson@0.5.2",
+  "moonbitstack/moondns@0.0.1",
 }

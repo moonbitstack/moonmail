@@ -12,6 +12,11 @@
 // https://www.rfc-editor.org/rfc/rfc6531
 import {
   "moonbitstack/moonbase/base64",
+  "moonbitstack/moondns",
   "moonbitstack/moonmail/sasl",
   "moonbitlang/core/encoding/utf8",
 }
+
+import {
+  "moonbitstack/moondns",
+} for "test"
