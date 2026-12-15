@@ -190,6 +190,12 @@ pub fn check(raw : Bytes, record : String, now : Int64) -> Unit {
 `sign` answers the whole `DKIM-Signature` line to put above the fields it
 signed, for an RSA or an Ed25519 key.
 
+To query and parse mail DNS records over the wire without binding a resolver,
+use `@smtp.mx_query` and `@smtp.mx_records` for MX routing (sorted by
+preference, with `is_null()` for RFC 7505 Null MX), and `@dkim.dkim_query`,
+`@dkim.dmarc_query`, `@dkim.dkim_record`, `@dkim.dmarc_record`, and
+`@dkim.spf_record` for TXT policy records (see `src/examples/dns-wire`).
+
 ## The other end of the wire
 
 `@imap.Server` and `@imap.Store` answer IMAP4rev1 from mailboxes in memory:

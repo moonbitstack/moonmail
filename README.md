@@ -155,6 +155,15 @@ assert_eq(server.next_write().unwrap().length() > 0, true)
 `lmtp=true` on either side speaks LMTP, where the message gets one reply per
 accepted recipient.
 
+For routing, `@smtp.mx_query` encodes an MX DNS question and `@smtp.mx_records`
+decodes and sorts MX answers by preference (handling RFC 7505 Null MX via
+`is_null()`):
+
+```moonbit
+let mx_q = @smtp.mx_query("example.com", id=42)
+assert_true(mx_q.length() > 0)
+```
+
 ## JMAP
 
 SMTP, IMAP and POP3 begin with a socket, and a browser has none: no API it can
@@ -353,6 +362,17 @@ assert_eq(verdicts.length(), 0)
 // record of the selector, which verify asks for once per signature.
 let domain_name = "sel._domainkey.example.com"
 assert_eq(domain_name, "sel._domainkey.example.com")
+```
+
+`@dkim.dkim_query`, `@dkim.dmarc_query`, `@dkim.dkim_record`, `@dkim.dmarc_record`,
+and `@dkim.spf_record` build DNS wire queries and extract policy TXT records
+from DNS wire responses (see `src/examples/dns-wire` for an end-to-end wire
+round-trip):
+
+```moonbit
+let dkim_q = @dkim.dkim_query("sel", "example.com", id=1)
+let dmarc_q = @dkim.dmarc_query("example.com", id=2)
+assert_true(dkim_q.length() > 0 && dmarc_q.length() > 0)
 ```
 
 ## A server, for the other end of the wire

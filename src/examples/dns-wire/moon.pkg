@@ -1,0 +1,9 @@
+pkgtype(kind: "executable")
+
+supported_targets = "native"
+
+import {
+  "moonbitstack/moonmail/smtp",
+  "moonbitstack/moonmail/dkim",
+  "moonbitstack/moondns",
+}
