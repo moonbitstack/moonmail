@@ -1,0 +1,3 @@
+predicate valid_line_len(n : Int) {
+  n >= 76 && n <= 998
+}

@@ -1,6 +1,6 @@
 name = "moonbitstack/moonmail"
 
-version = "0.2.5"
+version = "0.3.0"
 
 readme = "README.md"
 
@@ -32,7 +32,9 @@ keywords = [
   "rfc1939",
   "rfc6376",
   "rfc8620",
-  "moonbit",
+  "lettre",
+  "stalwart-mail",
+  "dovecot",
 ]
 
 description = "Email for MoonBit: messages and MIME, DKIM, SASL, SMTP, LMTP, IMAP, POP3 and JMAP."

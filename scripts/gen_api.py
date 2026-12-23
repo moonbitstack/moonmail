@@ -135,6 +135,10 @@ PACKAGES = [
         "blurb": "The same state machines over TCP and TLS, including the upgrade "
                  "to STARTTLS mid-conversation.",
         "specs": ["TCP", "TLS", "native only"],
+        "also": [
+            ("moonmail/laws", "src/laws",
+             "Formal BV32 invariants for line wraps, recipient budgets, and SMTP reply codes."),
+        ],
     },
 ]
 

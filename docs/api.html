@@ -652,12 +652,12 @@ html[data-theme="dark"] .cover__photo img{filter:saturate(.94) brightness(.9) co
   <section class="mast">
     <p class="kicker">the catalogue · api reference</p>
     <h1>Every part,<br>on its own <em>card</em><span class="dot">.</span></h1>
-    <p class="lede"><span data-word="packages">nine</span> packages, one mailroom. Each card is a package; the two that are one subject — the objects and the check on them — share a card. The slips hanging under it are what the package exposes, in the order you are likely to reach for them.</p>
+    <p class="lede"><span data-word="packages">ten</span> packages, one mailroom. Each card is a package; the two that are one subject — the objects and the check on them — share a card. The slips hanging under it are what the package exposes, in the order you are likely to reach for them.</p>
     <div class="facts">
-      <span class="fact" style="--r:-1.4deg"><b data-value="packages">9</b><span>packages</span></span>
+      <span class="fact" style="--r:-1.4deg"><b data-value="packages">10</b><span>packages</span></span>
       <span class="fact" style="--r:1.1deg"><b data-value="protocols">4</b><span>protocols</span></span>
       <span class="fact" style="--r:-.8deg"><b data-value="sasl">6</b><span>sasl mechanisms</span></span>
-      <span class="fact" style="--r:1.6deg"><b data-value="version">0.2.5</b><span>interface</span></span>
+      <span class="fact" style="--r:1.6deg"><b data-value="version">0.3.0</b><span>interface</span></span>
     </div>
   </section>
 
@@ -677,7 +677,7 @@ html[data-theme="dark"] .cover__photo img{filter:saturate(.94) brightness(.9) co
         <li class="rail__item"><a class="rail__tag" href="#imap" style="--tilt:-.6deg"><span class="rail__no">05</span><span class="rail__name">imap</span><span class="rail__count">16</span></a></li>
         <li class="rail__item"><a class="rail__tag" href="#pop3" style="--tilt:.5deg"><span class="rail__no">06</span><span class="rail__name">pop3</span><span class="rail__count">8</span></a></li>
         <li class="rail__item"><a class="rail__tag" href="#jmap" style="--tilt:.3deg"><span class="rail__no">07</span><span class="rail__name">jmap</span><span class="rail__count">111</span></a></li>
-        <li class="rail__item"><a class="rail__tag" href="#net" style="--tilt:-.45deg"><span class="rail__no">08</span><span class="rail__name">net</span><span class="rail__count">6</span></a></li>
+        <li class="rail__item"><a class="rail__tag" href="#net" style="--tilt:-.45deg"><span class="rail__no">08</span><span class="rail__name">net</span><span class="rail__count">9</span></a></li>
       
       </ul>
       <div class="rail__plumb" aria-hidden="true">
@@ -2186,7 +2186,7 @@ html[data-theme="dark"] .cover__photo img{filter:saturate(.94) brightness(.9) co
               <span class="chip chip--spec">TCP</span>
               <span class="chip chip--spec">TLS</span>
               <span class="chip chip--spec">native only</span>
-              <span class="chip chip--count">6 entries</span>
+              <span class="chip chip--count">9 entries</span>
             </div>
           </figcaption>
         </figure>
@@ -2250,6 +2250,34 @@ html[data-theme="dark"] .cover__photo img{filter:saturate(.94) brightness(.9) co
               <li><code><b>Sasl</b>(@sasl.<i>Refused</i>)</code></li>
               <li><code><b>Closed</b></code></li>
             </ul>
+          </article>
+          <article class="slip" style="--r:-.22deg">
+            <span class="slip__kind kind--fn">fn</span>
+            <code class="sig"><span class="k">fn</span> <b>clamp_line_len</b>(<i>Int32</i>) -&gt; <i>Int32</i></code>
+          </article>
+          <article class="slip" style="--r:.18deg">
+            <span class="slip__kind kind--fn">fn</span>
+            <code class="sig"><span class="k">fn</span> <b>remaining_rcpt_budget</b>(<i>Int32</i>, <i>Int32</i>) -&gt; <i>Int32</i></code>
+          </article>
+          <article class="slip" style="--r:-.16deg">
+            <span class="slip__kind kind--fn">fn</span>
+            <code class="sig"><span class="k">fn</span> <b>valid_smtp_reply</b>(<i>Int32</i>) -&gt; <i>Bool</i></code>
+          </article>
+        <div class="thread__more">
+          <h3 class="thread__more--path">moonmail/laws</h3>
+          <p class="thread__more--blurb">Formal BV32 invariants for line wraps, recipient budgets, and SMTP reply codes.</p>
+        </div>
+          <article class="slip" style="--r:-.22deg">
+            <span class="slip__kind kind--fn">fn</span>
+            <code class="sig"><span class="k">fn</span> <b>clamp_line_len</b>(<i>Int32</i>) -&gt; <i>Int32</i></code>
+          </article>
+          <article class="slip" style="--r:.18deg">
+            <span class="slip__kind kind--fn">fn</span>
+            <code class="sig"><span class="k">fn</span> <b>remaining_rcpt_budget</b>(<i>Int32</i>, <i>Int32</i>) -&gt; <i>Int32</i></code>
+          </article>
+          <article class="slip" style="--r:-.16deg">
+            <span class="slip__kind kind--fn">fn</span>
+            <code class="sig"><span class="k">fn</span> <b>valid_smtp_reply</b>(<i>Int32</i>) -&gt; <i>Bool</i></code>
           </article>
         </div>
       </section>
