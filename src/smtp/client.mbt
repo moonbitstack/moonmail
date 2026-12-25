@@ -105,7 +105,7 @@ let command_line = 512
 
 ///|
 /// One mail transaction as the client issued it.
-struct Txn {
+priv struct Txn {
   utf8 : Bool
   binary : Bool
   mut recipients : Int32
@@ -114,7 +114,7 @@ struct Txn {
 
 ///|
 /// A command queued or written, waiting for its final reply.
-struct Pending {
+priv struct Pending {
   command : Command
   line : Bytes
   barrier : Bool
@@ -126,7 +126,7 @@ struct Pending {
 }
 
 ///|
-enum Hello {
+priv enum Hello {
   Unsent
   Sent
   Done
@@ -142,20 +142,20 @@ enum Hello {
 /// `DATA`, `AUTH`, `STARTTLS`, `NOOP`, `VRFY`, `EXPN` or `QUIT`. A command that
 /// needs an extension the server did not announce, or that is out of sequence,
 /// is refused when it is queued.
-pub struct Client {
-  priv lmtp : Bool
-  priv limits : Limits
-  priv inbox : Inbox
-  priv queue : Array[Pending]
-  priv waiting : Array[Pending]
-  priv urgent : Buffer
-  priv mut barrier : Bool
-  priv mut greeted : Bool
-  priv mut hello : Hello
-  priv mut extensions : Map[String, String]
-  priv mut txn : Txn?
-  priv partial : Array[String]
-  priv mut code : Int32
+struct Client {
+  lmtp : Bool
+  limits : Limits
+  inbox : Inbox
+  queue : Array[Pending]
+  waiting : Array[Pending]
+  urgent : Buffer
+  mut barrier : Bool
+  mut greeted : Bool
+  mut hello : Hello
+  mut extensions : Map[String, String]
+  mut txn : Txn?
+  partial : Array[String]
+  mut code : Int32
 }
 
 ///|

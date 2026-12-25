@@ -10,9 +10,9 @@
 /// A `Store` is shared by reference: `Map` and `Array` inside it are the same
 /// objects in every session's copy, so one session's `APPEND` is the next
 /// session's `FETCH`.
-pub struct Store {
-  priv boxes : Map[String, Box]
-  priv mut next_validity : Int64
+struct Store {
+  boxes : Map[String, Box]
+  mut next_validity : Int64
 }
 
 ///|

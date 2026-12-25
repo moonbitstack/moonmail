@@ -138,7 +138,7 @@ pub fn Limits::new(
 
 ///|
 /// Octets received and not yet consumed.
-struct Inbox {
+priv struct Inbox {
   mut data : Bytes
   mut at : Int32
 }

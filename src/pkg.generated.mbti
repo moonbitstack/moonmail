@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonmail"
 
 import {
@@ -68,9 +68,7 @@ pub fn Body::not_equal(Self, Self) -> Bool
 pub fn Body::to_repr(Self) -> @debug.Repr
 
 #derive(Eq, @debug.Debug)
-pub struct Headers {
-  // private fields
-}
+type Headers
 pub fn Headers::add(Self, String, String) -> Unit raise Refused
 pub fn Headers::all(Self, StringView) -> Array[String]
 pub fn Headers::equal(Self, Self) -> Bool

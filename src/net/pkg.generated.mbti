@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonmail/net"
 
 import {
@@ -26,9 +26,7 @@ pub fn Rejected::not_equal(Self, Self) -> Bool
 pub fn Rejected::to_repr(Self) -> @debug.Repr
 
 // Types and methods
-pub struct Imap {
-  // private fields
-}
+type Imap
 pub async fn Imap::authenticate(Self, &@sasl.Mechanism) -> Unit
 pub fn Imap::client(Self) -> @imap.Client
 pub async fn Imap::connect(String, Security, port? : Int32, limits? : @imap.Limits, now? : Int64) -> Self
@@ -38,9 +36,7 @@ pub async fn Imap::read(Self) -> Array[@imap.Event]
 pub async fn Imap::run(Self) -> Array[@imap.Event]
 pub async fn Imap::wait(Self, Int32) -> Reply
 
-pub struct Pop3 {
-  // private fields
-}
+type Pop3
 pub async fn Pop3::auth(Self, &@sasl.Mechanism) -> Unit
 pub fn Pop3::client(Self) -> @pop3.Client
 pub async fn Pop3::connect(String, Security, port? : Int32, limits? : @pop3.Limits, now? : Int64) -> Self
@@ -67,9 +63,7 @@ pub(all) enum Security {
   Clear
 }
 
-pub struct Smtp {
-  // private fields
-}
+type Smtp
 pub async fn Smtp::auth(Self, &@sasl.Mechanism) -> Unit
 pub fn Smtp::client(Self) -> @smtp.Client
 pub async fn Smtp::connect(String, Security, port? : Int32, hello? : String, lmtp? : Bool, limits? : @smtp.Limits, now? : Int64) -> Self

@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonmail/pop3"
 
 import {
@@ -22,9 +22,7 @@ pub fn Refused::not_equal(Self, Self) -> Bool
 pub fn Refused::to_repr(Self) -> @debug.Repr
 
 // Types and methods
-pub struct Client {
-  // private fields
-}
+type Client
 pub fn Client::apop(Self, String, String) -> Unit raise Refused
 pub fn Client::auth(Self, &@sasl.Mechanism) -> Unit raise Refused
 pub fn Client::capa(Self) -> Unit

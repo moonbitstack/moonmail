@@ -6,8 +6,8 @@
 /// case, each value as written with its folding taken out. Encoded words stay
 /// encoded here; the readers on `Message` decode them.
 #derive(Eq, Debug)
-pub struct Headers {
-  priv fields : Array[(String, String)]
+struct Headers {
+  fields : Array[(String, String)]
 }
 
 ///|

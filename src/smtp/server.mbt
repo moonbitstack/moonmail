@@ -34,7 +34,7 @@ pub extend Request with Eq::{equal, not_equal}
 pub extend Request with Debug::{to_repr}
 
 ///|
-enum Phase {
+priv enum Phase {
   Commands
   Content
   Chunk(Int32, Bool)
@@ -60,29 +60,29 @@ enum Phase {
 /// `starttls` is set and TLS has not started; and `AUTH` with the `auth`
 /// mechanisms, which, when `starttls` is set, only once TLS has started, so
 /// that no password crosses in clear.
-pub struct Server {
-  priv name : String
-  priv lmtp : Bool
-  priv starttls : Bool
-  priv mechanisms : Array[String]
-  priv limits : Limits
-  priv inbox : Inbox
-  priv out : Buffer
-  priv message : Buffer
-  priv mut phase : Phase
-  priv mut awaiting : Request?
-  priv mut due : Int32
-  priv mut refusal : Reply?
-  priv mut overflow : Bool
-  priv mut skipping : Bool
-  priv mut hello : Bool
-  priv mut tls : Bool
-  priv mut authenticated : Bool
-  priv mut mail : Bool
-  priv mut binary : Bool
-  priv mut utf8 : Bool
-  priv mut recipients : Int32
-  priv mut closed : Bool
+struct Server {
+  name : String
+  lmtp : Bool
+  starttls : Bool
+  mechanisms : Array[String]
+  limits : Limits
+  inbox : Inbox
+  out : Buffer
+  message : Buffer
+  mut phase : Phase
+  mut awaiting : Request?
+  mut due : Int32
+  mut refusal : Reply?
+  mut overflow : Bool
+  mut skipping : Bool
+  mut hello : Bool
+  mut tls : Bool
+  mut authenticated : Bool
+  mut mail : Bool
+  mut binary : Bool
+  mut utf8 : Bool
+  mut recipients : Int32
+  mut closed : Bool
 }
 
 ///|

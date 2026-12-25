@@ -210,7 +210,7 @@ class Item:
         if self.kind == "let":
             m = re.search(r"\blet\s+([A-Za-z0-9_]+)", head)
             return m.group(1) if m else ""
-        m = re.search(r"\b(?:struct|enum|suberror|trait)\s+([A-Za-z0-9_]+)", head)
+        m = re.search(r"\b(?:struct|enum|suberror|trait|type)\s+([A-Za-z0-9_]+)", head)
         return m.group(1) if m else ""
 
     @property
@@ -250,6 +250,9 @@ def parse(text: str) -> list[Item]:
         line = lines[i]
         m = DECL.match(line)
         if not m:
+            opaque = re.match(r"^type\s+([A-Z][A-Za-z0-9_]*)\s*$", line)
+            if opaque:
+                items.append(Item("struct", [line]))
             i += 1
             continue
         kind = m.group(2)

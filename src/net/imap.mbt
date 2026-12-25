@@ -8,9 +8,9 @@
 /// ```moonbit nocheck
 /// let reply = imap.wait(imap.client().select("INBOX"))
 /// ```
-pub struct Imap {
-  priv mut conn : @tcp.Conn
-  priv client : @imap.Client
+struct Imap {
+  mut conn : @tcp.Conn
+  client : @imap.Client
 }
 
 ///|

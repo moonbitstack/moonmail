@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonmail/sasl"
 
 import {
@@ -23,9 +23,7 @@ pub fn Refused::not_equal(Self, Self) -> Bool
 pub fn Refused::to_repr(Self) -> @debug.Repr
 
 // Types and methods
-pub struct CramMd5 {
-  // private fields
-}
+type CramMd5
 pub fn CramMd5::finish(Self) -> Unit raise Refused
 pub fn CramMd5::name(Self) -> String
 pub fn CramMd5::new(String, String) -> Self
@@ -33,9 +31,7 @@ pub fn CramMd5::start(Self) -> Bytes?
 pub fn CramMd5::step(Self, BytesView) -> Bytes raise Refused
 pub impl Mechanism for CramMd5
 
-pub struct Login {
-  // private fields
-}
+type Login
 pub fn Login::finish(Self) -> Unit raise Refused
 pub fn Login::name(Self) -> String
 pub fn Login::new(String, String) -> Self
@@ -43,9 +39,7 @@ pub fn Login::start(Self) -> Bytes?
 pub fn Login::step(Self, BytesView) -> Bytes raise Refused
 pub impl Mechanism for Login
 
-pub struct OAuthBearer {
-  // private fields
-}
+type OAuthBearer
 pub fn OAuthBearer::error(Self) -> String?
 pub fn OAuthBearer::finish(Self) -> Unit raise Refused
 pub fn OAuthBearer::name(Self) -> String
@@ -54,9 +48,7 @@ pub fn OAuthBearer::start(Self) -> Bytes?
 pub fn OAuthBearer::step(Self, BytesView) -> Bytes raise Refused
 pub impl Mechanism for OAuthBearer
 
-pub struct Plain {
-  // private fields
-}
+type Plain
 pub fn Plain::finish(Self) -> Unit raise Refused
 pub fn Plain::name(Self) -> String
 pub fn Plain::new(String, String, authzid? : String) -> Self
@@ -64,9 +56,7 @@ pub fn Plain::start(Self) -> Bytes?
 pub fn Plain::step(Self, BytesView) -> Bytes raise Refused
 pub impl Mechanism for Plain
 
-pub struct ScramSha256 {
-  // private fields
-}
+type ScramSha256
 pub fn ScramSha256::finish(Self) -> Unit raise Refused
 pub fn ScramSha256::name(Self) -> String
 pub fn ScramSha256::new(String, String, nonce~ : String) -> Self raise Refused
@@ -74,9 +64,7 @@ pub fn ScramSha256::start(Self) -> Bytes?
 pub fn ScramSha256::step(Self, BytesView) -> Bytes raise Refused
 pub impl Mechanism for ScramSha256
 
-pub struct XOAuth2 {
-  // private fields
-}
+type XOAuth2
 pub fn XOAuth2::error(Self) -> String?
 pub fn XOAuth2::finish(Self) -> Unit raise Refused
 pub fn XOAuth2::name(Self) -> String

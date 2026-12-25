@@ -5,9 +5,9 @@
 /// An SMTP or LMTP session over a socket: `@smtp.Client` with the octets
 /// carried. The common steps are methods; anything else is queued on `client`
 /// and carried by `run`.
-pub struct Smtp {
-  priv mut conn : @tcp.Conn
-  priv client : @smtp.Client
+struct Smtp {
+  mut conn : @tcp.Conn
+  client : @smtp.Client
 }
 
 ///|

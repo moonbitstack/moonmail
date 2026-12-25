@@ -50,10 +50,10 @@ impl Mechanism with fn finish(_self) {
 ///|
 /// PLAIN (RFC 4616): the identity and the password in one message, so only
 /// over TLS.
-pub struct Plain {
-  priv authzid : String
-  priv username : String
-  priv password : String
+struct Plain {
+  authzid : String
+  username : String
+  password : String
 }
 
 ///|
@@ -99,10 +99,10 @@ pub impl Mechanism for Plain with fn step(self, _challenge) {
 ///|
 /// LOGIN: not a standard, but offered almost everywhere. The user name answers
 /// the first prompt, the password the second.
-pub struct Login {
-  priv username : String
-  priv password : String
-  priv mut asked : Int32
+struct Login {
+  username : String
+  password : String
+  mut asked : Int32
 }
 
 ///|
@@ -136,9 +136,9 @@ pub impl Mechanism for Login with fn step(self, _challenge) {
 ///|
 /// CRAM-MD5 (RFC 2195): the user name and an HMAC-MD5 of the server's challenge
 /// keyed with the password. Kept for servers that offer nothing better.
-pub struct CramMd5 {
-  priv username : String
-  priv password : String
+struct CramMd5 {
+  username : String
+  password : String
 }
 
 ///|
@@ -169,10 +169,10 @@ pub impl Mechanism for CramMd5 with fn step(self, challenge) {
 /// XOAUTH2: Google's and Microsoft's bearer-token mechanism, before OAUTHBEARER
 /// was standardised. A failure arrives as a JSON challenge, answered with an
 /// empty response so the server can finish.
-pub struct XOAuth2 {
-  priv username : String
-  priv token : String
-  priv mut error : String?
+struct XOAuth2 {
+  username : String
+  token : String
+  mut error : String?
 }
 
 ///|
@@ -213,12 +213,12 @@ pub impl Mechanism for XOAuth2 with fn step(self, challenge) {
 /// OAUTHBEARER (RFC 7628): an OAuth 2.0 bearer token with the host and port it
 /// is meant for. A failure arrives as a JSON challenge; the answer is the single
 /// octet `0x01` the RFC prescribes, after which the server ends the exchange.
-pub struct OAuthBearer {
-  priv username : String?
-  priv token : String
-  priv host : String?
-  priv port : Int32?
-  priv mut error : String?
+struct OAuthBearer {
+  username : String?
+  token : String
+  host : String?
+  port : Int32?
+  mut error : String?
 }
 
 ///|
@@ -276,12 +276,12 @@ pub impl Mechanism for OAuthBearer with fn step(self, challenge) {
 /// `nonce` is the client's part of the exchange nonce: fresh random printable
 /// ASCII without commas on every attempt, for instance the base64 of sixteen
 /// random bytes. It is an argument because this package draws no randomness.
-pub struct ScramSha256 {
-  priv first : String
-  priv nonce : String
-  priv password : String
-  priv mut proof : Bytes?
-  priv mut done : Bool
+struct ScramSha256 {
+  first : String
+  nonce : String
+  password : String
+  mut proof : Bytes?
+  mut done : Bool
 }
 
 ///|

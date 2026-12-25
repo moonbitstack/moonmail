@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonmail/smtp"
 
 import {
@@ -37,9 +37,7 @@ pub fn Body::equal(Self, Self) -> Bool
 pub fn Body::not_equal(Self, Self) -> Bool
 pub fn Body::to_repr(Self) -> @debug.Repr
 
-pub struct Client {
-  // private fields
-}
+type Client
 pub fn Client::auth(Self, &@sasl.Mechanism) -> Unit raise Refused
 pub fn Client::bdat(Self, BytesView, last? : Bool) -> Unit raise Refused
 pub fn Client::data(Self, BytesView) -> Unit raise Refused
@@ -93,10 +91,6 @@ pub fn Event::equal(Self, Self) -> Bool
 pub fn Event::not_equal(Self, Self) -> Bool
 pub fn Event::to_repr(Self) -> @debug.Repr
 
-type Hello
-
-type Inbox
-
 #derive(Eq, @debug.Debug)
 pub(all) struct Limits {
   line : Int32
@@ -127,10 +121,6 @@ pub(all) enum Notify {
 pub fn Notify::equal(Self, Self) -> Bool
 pub fn Notify::not_equal(Self, Self) -> Bool
 pub fn Notify::to_repr(Self) -> @debug.Repr
-
-type Pending
-
-type Phase
 
 #derive(Eq, @debug.Debug)
 pub(all) struct Reply {
@@ -173,9 +163,7 @@ pub fn Ret::equal(Self, Self) -> Bool
 pub fn Ret::not_equal(Self, Self) -> Bool
 pub fn Ret::to_repr(Self) -> @debug.Repr
 
-pub struct Server {
-  // private fields
-}
+type Server
 pub fn Server::accept(Self) -> Unit raise Refused
 pub fn Server::challenge(Self, BytesView) -> Unit raise Refused
 pub fn Server::closed(Self) -> Bool
@@ -184,8 +172,6 @@ pub fn Server::new(String, lmtp? : Bool, starttls? : Bool, auth? : Array[String]
 pub fn Server::next(Self) -> Request?
 pub fn Server::next_write(Self) -> Bytes?
 pub fn Server::reply(Self, Int32, String) -> Unit raise Refused
-
-type Txn
 
 // Type aliases
 

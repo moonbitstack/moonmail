@@ -78,20 +78,20 @@ priv struct Pending {
 /// Mailbox names are UTF-8. Toward a server that announced neither `IMAP4rev2`
 /// nor an enabled `UTF8=ACCEPT`, they are written, and read back from `LIST`
 /// and `STATUS`, in modified UTF-7 (RFC 3501 section 5.1.3).
-pub struct Client {
-  priv limits : Limits
-  priv mut buffer : Bytes
-  priv mut at : Int32
-  priv queue : Array[Pending]
-  priv waiting : Array[Pending]
-  priv urgent : Buffer
-  priv mut next_tag : Int32
-  priv mut greeted : Bool
-  priv mut state : State
-  priv mut planned : State
-  priv mut capabilities : Array[String]
-  priv mut utf8 : Bool
-  priv mut idling : Int32?
+struct Client {
+  limits : Limits
+  mut buffer : Bytes
+  mut at : Int32
+  queue : Array[Pending]
+  waiting : Array[Pending]
+  urgent : Buffer
+  mut next_tag : Int32
+  mut greeted : Bool
+  mut state : State
+  mut planned : State
+  mut capabilities : Array[String]
+  mut utf8 : Bool
+  mut idling : Int32?
 }
 
 ///|

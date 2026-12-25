@@ -5,9 +5,9 @@
 /// A POP3 session over a socket: `@pop3.Client` with the octets carried. The
 /// common steps are methods; anything else is queued on `client` and carried
 /// by `run`.
-pub struct Pop3 {
-  priv mut conn : @tcp.Conn
-  priv client : @pop3.Client
+struct Pop3 {
+  mut conn : @tcp.Conn
+  client : @pop3.Client
 }
 
 ///|

@@ -10,22 +10,22 @@
 /// `SELECT` owes, the `+` before a literal. The mailboxes live in memory and
 /// die with the process, which is what makes this a reference server for
 /// conformance runs rather than a mail server to deploy.
-pub struct Server {
-  priv store : Store
-  priv credentials : (String, String) -> Bool
-  priv clock : () -> String
-  priv limits : Limits
-  priv capabilities : Array[String]
-  priv mut data : Bytes
-  priv mut at : Int32
-  priv out : Buffer
-  priv mut state : State
-  priv mut read_only : Bool
-  priv mut tokens : Array[Token]
-  priv mut want : Int32?
-  priv mut idle : Bool
-  priv mut last_idle : String
-  priv mut flags_seen : Array[String]
+struct Server {
+  store : Store
+  credentials : (String, String) -> Bool
+  clock : () -> String
+  limits : Limits
+  capabilities : Array[String]
+  mut data : Bytes
+  mut at : Int32
+  out : Buffer
+  mut state : State
+  mut read_only : Bool
+  mut tokens : Array[Token]
+  mut want : Int32?
+  mut idle : Bool
+  mut last_idle : String
+  mut flags_seen : Array[String]
 }
 
 ///|

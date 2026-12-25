@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonmail/imap"
 
 import {
@@ -24,9 +24,7 @@ pub fn Refused::not_equal(Self, Self) -> Bool
 pub fn Refused::to_repr(Self) -> @debug.Repr
 
 // Types and methods
-pub struct Client {
-  // private fields
-}
+type Client
 pub fn Client::append(Self, String, BytesView, flags? : Array[String], date? : String) -> Int32 raise Refused
 pub fn Client::authenticate(Self, &@sasl.Mechanism) -> Int32 raise Refused
 pub fn Client::capabilities(Self) -> Array[String]
@@ -136,9 +134,7 @@ pub fn Response::equal(Self, Self) -> Bool
 pub fn Response::not_equal(Self, Self) -> Bool
 pub fn Response::to_repr(Self) -> @debug.Repr
 
-pub struct Server {
-  // private fields
-}
+type Server
 pub fn Server::feed(Self, BytesView) -> Unit raise Refused
 pub fn Server::new(store~ : Store, credentials~ : (String, String) -> Bool, clock~ : () -> String, limits? : Limits) -> Self
 pub fn Server::next_write(Self) -> Bytes?
@@ -165,9 +161,7 @@ pub fn Status::equal(Self, Self) -> Bool
 pub fn Status::not_equal(Self, Self) -> Bool
 pub fn Status::to_repr(Self) -> @debug.Repr
 
-pub struct Store {
-  // private fields
-}
+type Store
 pub fn Store::clear(Self, String) -> Unit
 pub fn Store::create(Self, String) -> Bool
 pub fn Store::deliver(Self, String, BytesView, flags? : Array[String], date? : String) -> Int32?

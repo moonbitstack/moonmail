@@ -149,20 +149,20 @@ priv struct Pending {
 /// Without `PIPELINING` one command goes out at a time; with it, commands go
 /// out together up to one that changes the state (`USER`, `PASS`, `APOP`,
 /// `AUTH`, `STLS`, `QUIT`).
-pub struct Client {
-  priv limits : Limits
-  priv mut data : Bytes
-  priv mut at : Int32
-  priv queue : Array[Pending]
-  priv waiting : Array[Pending]
-  priv urgent : Buffer
-  priv content : Buffer
-  priv mut reading : Bool
-  priv mut greeted : Bool
-  priv mut timestamp : String?
-  priv mut state : State
-  priv mut planned : State
-  priv mut capabilities : Array[String]
+struct Client {
+  limits : Limits
+  mut data : Bytes
+  mut at : Int32
+  queue : Array[Pending]
+  waiting : Array[Pending]
+  urgent : Buffer
+  content : Buffer
+  mut reading : Bool
+  mut greeted : Bool
+  mut timestamp : String?
+  mut state : State
+  mut planned : State
+  mut capabilities : Array[String]
 }
 
 ///|
