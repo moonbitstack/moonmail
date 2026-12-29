@@ -1,0 +1,106 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonmail/mime"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moondate/ical",
+  "moonbitstack/moondate/jscal",
+  "moonbitstack/moonmail",
+}
+
+// Values
+pub fn encrypt_message(BytesView, &MailCipher, kind? : CryptoKind, boundary? : String) -> Bytes raise @moonmail.Refused
+
+pub fn extract_signed(BytesView) -> SignedPart? raise @moonmail.Refused
+
+pub fn sign_message(BytesView, &MailSigner, boundary? : String) -> Bytes raise @moonmail.Refused
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct CalendarInvite {
+  method_ : CalendarMethod
+  calendar : @ical.Calendar
+}
+pub fn CalendarInvite::equal(Self, Self) -> Bool
+pub fn CalendarInvite::from_jscal(Array[@jscal.JsObject], method_? : CalendarMethod, prodid? : String) -> Self raise @jscal.Refused
+pub fn CalendarInvite::from_message(@moonmail.Message) -> Self? raise @ical.Refused
+pub fn CalendarInvite::new(CalendarMethod, @ical.Calendar) -> Self
+pub fn CalendarInvite::not_equal(Self, Self) -> Bool
+pub fn CalendarInvite::parse(StringView, method_? : CalendarMethod) -> Self raise @ical.Refused
+pub fn CalendarInvite::to_attachment(Self, name? : String) -> @moonmail.Attachment
+pub fn CalendarInvite::to_ical(Self) -> String
+pub fn CalendarInvite::to_jscal(Self) -> Array[@jscal.JsObject] raise @jscal.Refused
+pub fn CalendarInvite::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) enum CalendarMethod {
+  Request
+  Reply
+  Cancel
+  Custom(String)
+}
+pub fn CalendarMethod::as_str(Self) -> String
+pub fn CalendarMethod::equal(Self, Self) -> Bool
+pub fn CalendarMethod::not_equal(Self, Self) -> Bool
+pub fn CalendarMethod::parse(StringView) -> Self
+pub fn CalendarMethod::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) enum CryptoKind {
+  Smime
+  OpenPgp
+}
+pub fn CryptoKind::equal(Self, Self) -> Bool
+pub fn CryptoKind::not_equal(Self, Self) -> Bool
+pub fn CryptoKind::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) enum MimeEvent {
+  PartStart(@moonmail.Headers)
+  PartChunk(BytesView)
+  PartEnd
+}
+pub fn MimeEvent::equal(Self, Self) -> Bool
+pub fn MimeEvent::not_equal(Self, Self) -> Bool
+pub fn MimeEvent::to_repr(Self) -> @debug.Repr
+
+pub struct MimeReader {
+  limits : @moonmail.Limits
+  mut total_bytes : Int32
+  mut part_count : Int32
+  mut max_depth_seen : Int32
+}
+pub fn MimeReader::bytes_read(Self) -> Int32
+pub fn MimeReader::depth_seen(Self) -> Int32
+pub fn MimeReader::new(limits? : @moonmail.Limits) -> Self
+pub fn MimeReader::parts_seen(Self) -> Int32
+pub fn MimeReader::scan(Self, BytesView) -> Array[MimeEvent] raise @moonmail.Refused
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SignedPart {
+  protocol : String
+  micalg : String
+  signed_bytes : BytesView
+  signature_bytes : BytesView
+}
+pub fn SignedPart::equal(Self, Self) -> Bool
+pub fn SignedPart::not_equal(Self, Self) -> Bool
+pub fn SignedPart::to_repr(Self) -> @debug.Repr
+
+// Type aliases
+
+// Traits
+pub(open) trait MailCipher {
+  fn protocol(Self) -> String
+  fn encrypt(Self, BytesView) -> Bytes raise @moonmail.Refused
+  fn decrypt(Self, BytesView) -> Bytes raise @moonmail.Refused
+}
+
+pub(open) trait MailSigner {
+  fn protocol(Self) -> String
+  fn micalg(Self) -> String
+  fn sign(Self, BytesView) -> Bytes raise @moonmail.Refused
+  fn verify(Self, BytesView, BytesView) -> Bool
+}

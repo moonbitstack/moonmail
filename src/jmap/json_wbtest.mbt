@@ -10,7 +10,7 @@ test "request: the body round-trips through the JSON reader" {
   let tag = request.mailbox_get("u-1")
   assert_eq(tag, "c0")
   let body = request.to_string()
-  let document = @moonjson.loads(body, @moonjson.strict) catch {
+  let document = @moonjson.loads(body, flavor=@moonjson.strict) catch {
     _ => fail("a request body is JSON: " + body)
   }
   let calls = match document {

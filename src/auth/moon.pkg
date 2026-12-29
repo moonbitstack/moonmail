@@ -1,0 +1,22 @@
+// Email authentication suite: SPF (RFC 7208), DMARC (RFC 7489),
+// ARC (RFC 8617), MTA-STS (RFC 8461), TLS-RPT (RFC 8460), DANE TLSA
+// (RFC 7672), BIMI, and DSN/ARF bounce parsing (RFC 3464/5965).
+import {
+  "moonbitstack/moonmail",
+  "moonbitstack/moonmail/dkim",
+  "moonbitstack/moonip",
+  "moonbitstack/moonxml",
+  "moonbitstack/moonbase/base64",
+  "moonbitstack/mooncrypt/hash/sha2",
+  "moonbitstack/mooncrypt/sign/ed25519",
+  "moonbitlang/core/encoding/utf8",
+  "moonbitlang/core/json",
+  "moonbitlang/core/string",
+}
+
+import {
+  "moonbitstack/moonmail/auth",
+  "moonbitstack/moonmail/dkim",
+  "moonbitstack/moonip",
+  "moonbitstack/mooncrypt/sign/ed25519",
+} for "test"

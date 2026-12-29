@@ -1,0 +1,240 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonmail/auth"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+  "moonbitstack/mooncrypt/sign/ed25519",
+  "moonbitstack/moonip",
+  "moonbitstack/moonmail",
+  "moonbitstack/moonmail/dkim",
+}
+
+// Values
+pub fn aligned(String, String, Alignment) -> Bool
+
+pub fn arc_cv(String) -> ArcStatus?
+
+pub fn arc_instance(String) -> Int32?
+
+pub fn arc_seal(ArrayView[ArcSet], BytesView, String, String, String, String, @ed25519.PrivateKey, timestamp? : Int64) -> ArcSet?
+
+pub fn arc_verify(ArrayView[ArcSet]) -> ArcStatus
+
+pub fn bimi_query(String, selector? : String) -> String
+
+pub fn bounce_from_message(@moonmail.Message) -> Array[BounceRecord]
+
+pub fn dmarc_eval(String, DmarcRecord, SpfVerdict, Array[@dkim.Verdict]) -> DmarcVerdict
+
+pub fn expand_macros(String, String, sender? : String, helo? : String, ip? : @moonip.Addr) -> String
+
+pub fn org_domain(String) -> String
+
+pub fn parse_arf(StringView) -> ArfReport?
+
+pub fn parse_bimi(StringView) -> BimiRecord?
+
+pub fn parse_dmarc(StringView) -> DmarcRecord?
+
+pub fn parse_dmarc_xml(String) -> Array[DmarcReportRow]
+
+pub fn parse_dsn(StringView) -> Array[BounceRecord]
+
+pub fn parse_mtasts(StringView) -> MtaStsPolicy?
+
+pub fn spf_check(@moonip.Addr, String, SpfLookup, sender? : String, helo? : String) -> SpfVerdict
+
+pub fn tlsa_matches(BytesView, Int32, BytesView) -> Bool
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum Alignment {
+  Relaxed
+  Strict
+}
+pub fn Alignment::equal(Self, Self) -> Bool
+pub fn Alignment::not_equal(Self, Self) -> Bool
+pub fn Alignment::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ArcSet {
+  instance : Int32
+  aar : String
+  ams : String
+  as_ : String
+  cv : ArcStatus
+}
+pub fn ArcSet::equal(Self, Self) -> Bool
+pub fn ArcSet::not_equal(Self, Self) -> Bool
+pub fn ArcSet::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ArcStatus {
+  None
+  Pass
+  Fail
+}
+pub fn ArcStatus::as_str(Self) -> String
+pub fn ArcStatus::equal(Self, Self) -> Bool
+pub fn ArcStatus::not_equal(Self, Self) -> Bool
+pub fn ArcStatus::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ArfReport {
+  feedback_type : String
+  user_agent : String?
+  source_ip : String?
+  original_from : String?
+}
+pub fn ArfReport::equal(Self, Self) -> Bool
+pub fn ArfReport::not_equal(Self, Self) -> Bool
+pub fn ArfReport::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) struct BimiRecord {
+  logo_url : String
+  authority_url : String?
+}
+pub fn BimiRecord::equal(Self, Self) -> Bool
+pub fn BimiRecord::not_equal(Self, Self) -> Bool
+pub fn BimiRecord::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) enum BounceAction {
+  Failed
+  Delayed
+  Delivered
+  Relayed
+  Expanded
+  Unknown(String)
+}
+pub fn BounceAction::equal(Self, Self) -> Bool
+pub fn BounceAction::not_equal(Self, Self) -> Bool
+pub fn BounceAction::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) struct BounceRecord {
+  recipient : String
+  action : BounceAction
+  status : String
+  diagnostic : String?
+}
+pub fn BounceRecord::equal(Self, Self) -> Bool
+pub fn BounceRecord::not_equal(Self, Self) -> Bool
+pub fn BounceRecord::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) enum DmarcPolicy {
+  None
+  Quarantine
+  Reject
+}
+pub fn DmarcPolicy::equal(Self, Self) -> Bool
+pub fn DmarcPolicy::not_equal(Self, Self) -> Bool
+pub fn DmarcPolicy::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) struct DmarcRecord {
+  policy : DmarcPolicy
+  subdomain_policy : DmarcPolicy?
+  adkim : Alignment
+  aspf : Alignment
+  pct : Int32
+  rua : Array[String]
+  ruf : Array[String]
+}
+pub fn DmarcRecord::equal(Self, Self) -> Bool
+pub fn DmarcRecord::not_equal(Self, Self) -> Bool
+pub fn DmarcRecord::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) struct DmarcReportRow {
+  source_ip : String
+  count : Int32
+  header_from : String
+  dkim : String
+  spf : String
+}
+pub fn DmarcReportRow::equal(Self, Self) -> Bool
+pub fn DmarcReportRow::not_equal(Self, Self) -> Bool
+pub fn DmarcReportRow::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) struct DmarcVerdict {
+  pass : Bool
+  spf_aligned : Bool
+  dkim_aligned : Bool
+  disposition : DmarcPolicy
+  header_from : String
+}
+pub fn DmarcVerdict::auth_results(Self, String, SpfVerdict) -> String
+pub fn DmarcVerdict::equal(Self, Self) -> Bool
+pub fn DmarcVerdict::not_equal(Self, Self) -> Bool
+pub fn DmarcVerdict::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) enum MtaStsMode {
+  Enforce
+  Testing
+  None
+}
+pub fn MtaStsMode::equal(Self, Self) -> Bool
+pub fn MtaStsMode::not_equal(Self, Self) -> Bool
+pub fn MtaStsMode::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) struct MtaStsPolicy {
+  version : String
+  mode : MtaStsMode
+  mx : Array[String]
+  max_age : Int64
+}
+pub fn MtaStsPolicy::allows_mx(Self, String) -> Bool
+pub fn MtaStsPolicy::equal(Self, Self) -> Bool
+pub fn MtaStsPolicy::not_equal(Self, Self) -> Bool
+pub fn MtaStsPolicy::to_repr(Self) -> @debug.Repr
+
+pub(all) struct SpfLookup {
+  txt : (String) -> Array[String] raise
+  a : (String) -> Array[@moonip.Addr] raise
+  aaaa : (String) -> Array[@moonip.Addr] raise
+  mx : (String) -> Array[String] raise
+  ptr : (@moonip.Addr) -> Array[String] raise
+}
+pub fn SpfLookup::new(txt~ : (String) -> Array[String] raise, a? : (String) -> Array[@moonip.Addr] raise, aaaa? : (String) -> Array[@moonip.Addr] raise, mx? : (String) -> Array[String] raise, ptr? : (@moonip.Addr) -> Array[String] raise) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum SpfVerdict {
+  Pass(domain~ : String)
+  Fail(domain~ : String, reason~ : String)
+  SoftFail(domain~ : String)
+  Neutral(domain~ : String)
+  None
+  TempError(String)
+  PermError(String)
+}
+pub fn SpfVerdict::as_str(Self) -> String
+pub fn SpfVerdict::equal(Self, Self) -> Bool
+pub fn SpfVerdict::not_equal(Self, Self) -> Bool
+pub fn SpfVerdict::received_header(Self, String, String, String) -> String
+pub fn SpfVerdict::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) struct TlsRptReport {
+  organization : String
+  contact : String
+  report_id : String
+  successful : Int32
+  failed : Int32
+}
+pub fn TlsRptReport::equal(Self, Self) -> Bool
+pub fn TlsRptReport::not_equal(Self, Self) -> Bool
+pub fn TlsRptReport::to_json(Self) -> @json.Json
+pub fn TlsRptReport::to_repr(Self) -> @debug.Repr
+
+// Type aliases
+
+// Traits

@@ -5,9 +5,13 @@ import {
   "moonbitstack/moonmail/smtp",
   "moonbitstack/moonmail/imap",
   "moonbitstack/moonmail/pop3",
+  "moonbitstack/moonmail/jmap",
   "moonbitstack/moonmail/sasl",
   "moonbitstack/moonnet/tcp",
   "moonbitstack/moontls/tls",
+  "moonbitstack/moonhttp/sse",
+  "moonbitstack/moonjson",
+  "moonbitlang/core/encoding/utf8",
 }
 
 import {
@@ -21,7 +25,7 @@ import {
   "moonbitstack/mooncred/x509",
   "moonbitlang/async",
   "moonbitlang/async/socket",
-  "moonbitstack/moonfetch",
+  "moonbitstack/moonjson",
   "moonbitlang/core/env",
   "moonbitlang/core/string",
   "moonbitlang/core/encoding/utf8",
@@ -43,6 +47,7 @@ options(
     "smtp.mbt": [ "native", "wasm" ],
     "imap.mbt": [ "native", "wasm" ],
     "pop3.mbt": [ "native", "wasm" ],
+    "jmap.mbt": [ "native", "wasm" ],
     "net_test.mbt": [ "native" ],
     "certs_test.mbt": [ "native" ],
     "mailpit_test.mbt": [ "native" ],

@@ -1,0 +1,13 @@
+// RFC 5228 Sieve email filtering AST, parser, and bounded-step Sans-I/O
+// interpreter with open ActionSink trait (supports require, header, address,
+// envelope, size, exists, relational/subaddress tests, and fileinto, redirect,
+// keep, discard, stop, vacation, addflag actions).
+import {
+  "moonbitstack/moonmail",
+  "moonbitlang/core/string",
+}
+
+import {
+  "moonbitstack/moonmail",
+  "moonbitstack/moonmail/sieve",
+} for "test"

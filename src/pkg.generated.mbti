@@ -3,20 +3,31 @@ package "moonbitstack/moonmail"
 
 import {
   "moonbitlang/core/debug",
+  "moonbitlang/core/json",
   "moonbitstack/moondate",
+  "moonbitstack/moonknob",
   "moonbitstack/moonmime",
+  "moonbitstack/moonward",
 }
 
 // Values
+pub let config : MailConfig
+
+pub let eai_config : MailConfig
+
 pub fn encode_addresses(ArrayView[Address], utf8? : Bool) -> String
 
 pub fn format_date(@moondate.Moment) -> String
+
+pub let limits : Limits
 
 pub fn parse_address(StringView) -> Address raise Refused
 
 pub fn parse_addresses(StringView) -> Array[Address] raise Refused
 
 pub fn parse_date(StringView) -> @moondate.Moment raise Refused
+
+pub let strict_limits : Limits
 
 // Errors
 #derive(Eq, @debug.Debug)
@@ -27,10 +38,13 @@ pub(all) suberror Refused {
   Encoding(at~ : Int32)
   Charset(name~ : String)
   Date
+  Exceeded(kind~ : String, got~ : Int32, max~ : Int32)
 }
 pub fn Refused::equal(Self, Self) -> Bool
+pub fn Refused::error_class(Self) -> @moonward.ErrorClass
 pub fn Refused::not_equal(Self, Self) -> Bool
 pub fn Refused::to_repr(Self) -> @debug.Repr
+pub impl @moonward.ErrorClassified for Refused
 
 // Types and methods
 #derive(Eq, @debug.Debug)
@@ -71,7 +85,10 @@ pub fn Body::to_repr(Self) -> @debug.Repr
 type Headers
 pub fn Headers::add(Self, String, String) -> Unit raise Refused
 pub fn Headers::all(Self, StringView) -> Array[String]
+#alias("_[_]")
+pub fn Headers::at(Self, StringView) -> String
 pub fn Headers::equal(Self, Self) -> Bool
+pub fn Headers::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn Headers::get(Self, StringView) -> String?
 pub fn Headers::iter(Self) -> Iter[(String, String)]
 pub fn Headers::length(Self) -> Int32
@@ -79,7 +96,37 @@ pub fn Headers::new() -> Self
 pub fn Headers::not_equal(Self, Self) -> Bool
 pub fn Headers::remove(Self, StringView) -> Unit
 pub fn Headers::set(Self, String, String) -> Unit raise Refused
+pub fn Headers::to_json(Self) -> @json.Json
 pub fn Headers::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for Headers
+pub impl @json.ToJson for Headers
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Limits {
+  max_bytes : Int32
+  max_depth : Int32
+  max_parts : Int32
+  max_header_bytes : Int32
+  max_line : Int32
+}
+pub fn Limits::equal(Self, Self) -> Bool
+pub fn Limits::not_equal(Self, Self) -> Bool
+#callsite(autofill(loc))
+pub fn Limits::resolve(base? : Self, max_bytes? : Int32, max_depth? : Int32, max_parts? : Int32, max_header_bytes? : Int32, max_line? : Int32, wins? : @moonknob.Wins, clash? : @moonknob.OnClash[Self], loc~ : SourceLoc) -> Self
+pub fn Limits::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) struct MailConfig {
+  utf8 : Bool
+  strict : Bool
+  line_len : Int32
+  limits : Limits
+}
+pub fn MailConfig::equal(Self, Self) -> Bool
+pub fn MailConfig::not_equal(Self, Self) -> Bool
+#callsite(autofill(loc))
+pub fn MailConfig::resolve(base? : Self, utf8? : Bool, strict? : Bool, line_len? : Int32, limits? : Limits, wins? : @moonknob.Wins, clash? : @moonknob.OnClash[Self], loc~ : SourceLoc) -> Self
+pub fn MailConfig::to_repr(Self) -> @debug.Repr
 
 #derive(Eq, @debug.Debug)
 pub(all) struct Mailbox {

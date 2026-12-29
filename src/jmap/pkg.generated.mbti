@@ -507,6 +507,15 @@ pub fn Session::parse(String, String) -> Self raise Refused
 pub fn Session::to_repr(Self) -> @debug.Repr
 
 #derive(Eq, @debug.Debug)
+pub(all) struct StateChange {
+  changed : Map[String, Map[String, String]]
+}
+pub fn StateChange::equal(Self, Self) -> Bool
+pub fn StateChange::not_equal(Self, Self) -> Bool
+pub fn StateChange::parse(@json.Json) -> Self?
+pub fn StateChange::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
 pub(all) struct Thread {
   id : String
   email_ids : Array[String]
@@ -530,6 +539,20 @@ pub fn VacationResponse::equal(Self, Self) -> Bool
 pub fn VacationResponse::not_equal(Self, Self) -> Bool
 pub fn VacationResponse::parse(@json.Json) -> Self
 pub fn VacationResponse::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) enum WsFrame {
+  Request(request_id~ : String?, body~ : @json.Json)
+  EnablePush(data_types~ : Array[String]?)
+  DisablePush
+  State(StateChange)
+  Unknown(@json.Json)
+}
+pub fn WsFrame::decode(@json.Json) -> Self
+pub fn WsFrame::encode(Self) -> @json.Json
+pub fn WsFrame::equal(Self, Self) -> Bool
+pub fn WsFrame::not_equal(Self, Self) -> Bool
+pub fn WsFrame::to_repr(Self) -> @debug.Repr
 
 // Type aliases
 

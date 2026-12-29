@@ -23,6 +23,15 @@ pub fn Refused::not_equal(Self, Self) -> Bool
 pub fn Refused::to_repr(Self) -> @debug.Repr
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum ChannelBinding {
+  TlsServerEndPoint(Bytes)
+  TlsExporter(Bytes)
+}
+pub fn ChannelBinding::equal(Self, Self) -> Bool
+pub fn ChannelBinding::not_equal(Self, Self) -> Bool
+pub fn ChannelBinding::to_repr(Self) -> @debug.Repr
+
 type CramMd5
 pub fn CramMd5::finish(Self) -> Unit raise Refused
 pub fn CramMd5::name(Self) -> String
@@ -63,6 +72,14 @@ pub fn ScramSha256::new(String, String, nonce~ : String) -> Self raise Refused
 pub fn ScramSha256::start(Self) -> Bytes?
 pub fn ScramSha256::step(Self, BytesView) -> Bytes raise Refused
 pub impl Mechanism for ScramSha256
+
+type ScramSha256Plus
+pub fn ScramSha256Plus::finish(Self) -> Unit raise Refused
+pub fn ScramSha256Plus::name(Self) -> String
+pub fn ScramSha256Plus::new(String, String, nonce~ : String, binding~ : ChannelBinding) -> Self raise Refused
+pub fn ScramSha256Plus::start(Self) -> Bytes?
+pub fn ScramSha256Plus::step(Self, BytesView) -> Bytes raise Refused
+pub impl Mechanism for ScramSha256Plus
 
 type XOAuth2
 pub fn XOAuth2::error(Self) -> String?

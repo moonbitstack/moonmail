@@ -21,6 +21,8 @@ pub(all) suberror Refused {
   Charset(name~ : String)
   /// A date that does not read as an RFC 5322 date-time.
   Date
+  /// A configured safety limit (bytes, nesting depth, or parts) was exceeded.
+  Exceeded(kind~ : String, got~ : Int32, max~ : Int32)
 }
 
 ///|

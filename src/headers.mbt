@@ -91,6 +91,55 @@ pub fn Headers::length(self : Headers) -> Int32 {
 }
 
 ///|
+/// Index lookup returning the first value for `name`, or `""` when absent.
+#alias("_[_]")
+pub fn Headers::at(self : Headers, name : StringView) -> String {
+  self.get(name).unwrap_or("")
+}
+
+///|
+pub fn Headers::to_json(self : Headers) -> @json.Json {
+  @json.Json::array(
+    self.fields.map(f => {
+      @json.Json::array([@json.Json::string(f.0), @json.Json::string(f.1)])
+    }),
+  )
+}
+
+///|
+pub impl @json.ToJson for Headers with fn to_json(self) {
+  self.to_json()
+}
+
+///|
+pub fn Headers::from_json(
+  json : @json.Json,
+  path : @json.JsonPath,
+) -> Headers raise @json.JsonDecodeError {
+  match json {
+    Array(items) => {
+      let fields : Array[(String, String)] = []
+      for item in items {
+        match item {
+          Array([String(k), String(v)]) => fields.push((k, v))
+          _ =>
+            raise @json.JsonDecodeError(
+              (path, "expected [name, value] header pair"),
+            )
+        }
+      }
+      { fields, }
+    }
+    _ => raise @json.JsonDecodeError((path, "expected array of header pairs"))
+  }
+}
+
+///|
+pub impl @json.FromJson for Headers with fn from_json(json, path) {
+  Headers::from_json(json, path)
+}
+
+///|
 fn same(a : StringView, b : StringView) -> Bool {
   a.equal_ignore_ascii_case(b)
 }

@@ -21,7 +21,7 @@ pub fn prep(
   let mapped = StringBuilder()
   for c in text {
     let code = c.to_int()
-    if !unassigned && within(unassigned_32, code) {
+    if !unassigned && (within(unassigned_a, code) || within(unassigned_b, code)) {
       raise Prep(c)
     }
     if within(spaces, code) {
@@ -41,7 +41,7 @@ pub fn prep(
     }
     if within(rtl, code) {
       rtl_seen = true
-    } else if ltr_char is None && within(ltr, code) {
+    } else if ltr_char is None && (within(ltr_a, code) || within(ltr_b, code)) {
       ltr_char = Some(c)
     }
   }

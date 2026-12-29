@@ -34,13 +34,22 @@ async test "net: a message reaches the sink, is listed, and comes back by POP3" 
   )
   assert_eq(accepted.length(), 0)
   secure.quit()
-  let listing = @moonfetch.get(
-    "http://" +
+  let conn = @tcp.dial(services.host, port=services.sinkapi)
+  defer conn.close()
+  let req = "GET /api/v1/messages HTTP/1.1\r\nHost: " +
     services.host +
-    ":" +
-    services.sinkapi.to_string() +
-    "/api/v1/messages",
-  ).json()
+    "\r\nConnection: close\r\n\r\n"
+  conn.write(@utf8.encode(req)[:])
+  let buf = Buffer()
+  while conn.read_some(max_len=16384) is Some(data) {
+    buf.write_bytesview(data)
+  }
+  let raw = @utf8.decode_lossy(buf.to_bytes()[:])
+  let body = match raw.find("\r\n\r\n") {
+    Some(i) => raw[i + 4:].to_owned()
+    None => fail("the sink sent no HTTP body")
+  }
+  let listing = @moonjson.loads(body[:], flavor=@moonjson.strict)
   guard listing is { "messages": Array(messages), .. } else {
     fail("the sink listed no messages")
   }

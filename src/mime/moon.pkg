@@ -1,0 +1,16 @@
+// Zero-copy streaming MIME reader, S/MIME & OpenPGP/MIME security envelopes
+// with open MailSigner/MailCipher traits, and iCalendar (iTIP) helpers
+// delegating directly to @moondate/ical and @moondate/jscal.
+import {
+  "moonbitstack/moonmail",
+  "moonbitstack/moondate/ical",
+  "moonbitstack/moondate/jscal",
+  "moonbitstack/moonmime",
+  "moonbitlang/core/encoding/utf8",
+}
+
+import {
+  "moonbitstack/moonmail",
+  "moonbitstack/moonmail/mime",
+  "moonbitlang/core/encoding/utf8",
+} for "test"

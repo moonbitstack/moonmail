@@ -2,6 +2,7 @@
 package "moonbitstack/moonmail/pop3"
 
 import {
+  "moonbitlang/core/buffer",
   "moonbitlang/core/debug",
   "moonbitstack/moonmail/sasl",
 }
@@ -102,6 +103,44 @@ pub(all) enum Reply {
 pub fn Reply::equal(Self, Self) -> Bool
 pub fn Reply::not_equal(Self, Self) -> Bool
 pub fn Reply::to_repr(Self) -> @debug.Repr
+
+pub struct Server {
+  mut state : State
+  mut incoming : String
+  outgoing : @buffer.Buffer
+  requests : Array[ServerRequest]
+  mut closed : Bool
+}
+pub fn Server::closed(Self) -> Bool
+pub fn Server::enter_transaction(Self) -> Unit
+pub fn Server::err(Self, String) -> Unit
+pub fn Server::feed(Self, BytesView) -> Unit
+pub fn Server::new(banner? : String) -> Self
+pub fn Server::next(Self) -> ServerRequest?
+pub fn Server::next_write(Self) -> Bytes?
+pub fn Server::ok(Self, String) -> Unit
+pub fn Server::state(Self) -> State
+pub fn Server::write_multiline(Self, Array[String]) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ServerRequest {
+  Capa
+  User(String)
+  Pass(String)
+  Stat
+  List(Int32?)
+  Uidl(Int32?)
+  Retr(Int32)
+  Top(Int32, Int32)
+  Dele(Int32)
+  Rset
+  Noop
+  Quit
+  Unknown(String)
+}
+pub fn ServerRequest::equal(Self, Self) -> Bool
+pub fn ServerRequest::not_equal(Self, Self) -> Bool
+pub fn ServerRequest::to_repr(Self) -> @debug.Repr
 
 #derive(Eq, @debug.Debug)
 pub(all) enum State {

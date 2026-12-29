@@ -3,6 +3,7 @@ package "moonbitstack/moonmail/dkim"
 
 import {
   "moonbitlang/core/debug",
+  "moonbitstack/mooncrypt/hash/sha2",
   "moonbitstack/mooncrypt/rsa",
   "moonbitstack/mooncrypt/sign/ed25519",
   "moonbitstack/moondns",
@@ -40,6 +41,17 @@ pub fn Refused::not_equal(Self, Self) -> Bool
 pub fn Refused::to_repr(Self) -> @debug.Repr
 
 // Types and methods
+pub struct BodyHasher {
+  canon : Canon
+  hasher : @sha2.Hasher
+  mut pending_empty : Int32
+  mut wrote_any : Bool
+}
+pub fn BodyHasher::finish(Self) -> Bytes
+pub fn BodyHasher::new(Canon) -> Self
+pub fn BodyHasher::push_body(Self, BytesView) -> Unit
+pub fn BodyHasher::push_line(Self, BytesView) -> Unit
+
 #derive(Eq, @debug.Debug)
 pub(all) enum Canon {
   Simple

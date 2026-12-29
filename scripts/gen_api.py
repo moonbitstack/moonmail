@@ -137,7 +137,13 @@ PACKAGES = [
         "specs": ["TCP", "TLS", "native only"],
         "also": [
             ("moonmail/laws", "src/laws",
-             "Formal BV32 invariants for line wraps, recipient budgets, and SMTP reply codes."),
+             "Formal BV32 invariants for line wraps, recipient budgets, SPF lookups, ARC chains, IMAP UIDs, and SMTP reply codes."),
+            ("moonmail/mime", "src/mime",
+             "Streaming MIME reader, S/MIME and OpenPGP/MIME envelopes, and iCalendar invite helpers via moondate."),
+            ("moonmail/auth", "src/auth",
+             "SPF, DMARC, ARC, MTA-STS, TLS-RPT, DANE TLSA, BIMI, and DSN/ARF bounce parsing."),
+            ("moonmail/sieve", "src/sieve",
+             "RFC 5228 Sieve email filtering parser and bounded-step Sans-I/O interpreter."),
         ],
     },
 ]

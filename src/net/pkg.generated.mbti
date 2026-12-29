@@ -4,6 +4,7 @@ package "moonbitstack/moonmail/net"
 import {
   "moonbitlang/core/debug",
   "moonbitstack/moonmail/imap",
+  "moonbitstack/moonmail/jmap",
   "moonbitstack/moonmail/pop3",
   "moonbitstack/moonmail/sasl",
   "moonbitstack/moonmail/smtp",
@@ -11,6 +12,7 @@ import {
 }
 
 // Values
+pub fn parse_state_stream(StringView) -> Array[@jmap.StateChange]
 
 // Errors
 #derive(Eq, @debug.Debug)
@@ -35,6 +37,15 @@ pub async fn Imap::logout(Self) -> Unit
 pub async fn Imap::read(Self) -> Array[@imap.Event]
 pub async fn Imap::run(Self) -> Array[@imap.Event]
 pub async fn Imap::wait(Self, Int32) -> Reply
+
+pub struct JmapClient {
+  transport : &JmapTransport
+  session_url : String
+  mut api_url : String?
+}
+pub async fn JmapClient::call(Self, @jmap.Request) -> @jmap.Response
+pub async fn JmapClient::discover(Self) -> @jmap.Session
+pub fn JmapClient::new(&JmapTransport, String) -> Self
 
 type Pop3
 pub async fn Pop3::auth(Self, &@sasl.Mechanism) -> Unit
@@ -74,3 +85,7 @@ pub async fn Smtp::send(Self, String, Array[String], BytesView) -> Array[(String
 // Type aliases
 
 // Traits
+pub(open) trait JmapTransport {
+  async fn get(Self, String) -> Bytes
+  async fn post(Self, String, Bytes) -> Bytes
+}
