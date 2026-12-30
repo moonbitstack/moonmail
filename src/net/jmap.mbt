@@ -48,7 +48,7 @@ pub async fn JmapClient::call(
     Some(u) => u
     None => self.discover().api_url
   }
-  let payload = @utf8.encode(request.to_json().stringify())
+  let payload = @utf8.encode(@moonjson.dumps(request.to_json()))
   let raw = self.transport.post(url, payload)
   @jmap.Response::parse(@utf8.decode_lossy(raw[:]))
 }
